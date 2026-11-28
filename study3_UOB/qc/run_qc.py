@@ -1,6 +1,10 @@
 """Study 3 (WU vs UOB, markerless) raw-data quality check.
 
-Usage (from this folder):  python3 run_qc.py
+Usage (from this folder):
+    python3 run_qc.py                         both conditions  -> figures/, results/
+    python3 run_qc.py --conds UOB --out uob   UOB only         -> uob/figures/, uob/results/
+      (WU is still loaded, but only to detect WU trials copied into UOB; every other check, the group bands and
+       the figures use UOB only, and the WU-vs-UOB checks/figures are skipped)
 Writes
     results/qc_issues.csv          one row per issue (condition, subject, side, joint, file, stride, check, ...)
     results/stride_counts.csv      strides per condition x subject x file (raw and after removing exact duplicates)
@@ -72,10 +76,22 @@ def files_for(joint):
 
 
 # ------------------------------------------------------------------------------------------------
-def main():
-    c.FIG_DIR.mkdir(exist_ok=True)
-    c.RES_DIR.mkdir(exist_ok=True)
-    cells, info = c.load()
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--conds', nargs='+', default=list(c.CONDS), choices=list(c.CONDS))
+    ap.add_argument('--out', default='', help='output sub-folder (default: this folder)')
+    args = ap.parse_args(argv)
+    cells, info = c.load()                       # always both conditions (cross-condition copy check)
+    all_cells = cells
+    c.CONDS = [k for k in c.CONDS if k in args.conds]
+    cells = {k: v for k, v in all_cells.items() if k[0] in c.CONDS}
+    both = len(c.CONDS) == 2
+    if args.out:
+        c.FIG_DIR = c.HERE / args.out / 'figures'
+        c.RES_DIR = c.HERE / args.out / 'results'
+    c.FIG_DIR.mkdir(parents=True, exist_ok=True)
+    c.RES_DIR.mkdir(parents=True, exist_ok=True)
     files = info['files']
     subjects = info['subjects']
     issues = []
@@ -170,7 +186,7 @@ def main():
 
     # cross-condition / cross-participant identical strides
     seen = defaultdict(list)
-    for (cond, subj, f), cell in cells.items():
+    for (cond, subj, f), cell in all_cells.items():
         for t in range(cell.strides.shape[1]):
             seen[(f, np.round(cell.strides[:, t], 3).tobytes())].append((cond, subj, t + 1))
     cross = defaultdict(set)
@@ -181,11 +197,13 @@ def main():
     for key, fs in cross.items():
         cross_by_pair[tuple(sorted({(a, b) for a, b, _ in key}))].append((key, fs))
     for pair, lst in cross_by_pair.items():
+        if not any(cd in c.CONDS for cd, _ in pair):
+            continue
         desc = []
         for key, fs in lst:
             desc.append(' = '.join(f'{a} {b} stride {t}' for a, b, t in key) + f' ({len(fs)} files)')
         (c1, s1), (c2, s2) = pair
-        add(f'{c1}+{c2}', s1 if s1 == s2 else f'{s1}/{s2}', '', '', 'duplicate', 'major',
+        add(f'{c1}+{c2}' if both or c1 == c2 else next(cd for cd in (c1, c2) if cd in c.CONDS), s1 if s1 == s2 else f'{s1}/{s2}', '', '', 'duplicate', 'major',
             'identical strides across conditions/participants', len(lst),
             '; '.join(desc) + ' - the same trial appears in both data sets (a trial copied into the wrong folder). '
             'Remove it from the condition it does not belong to.')
@@ -204,7 +222,7 @@ def main():
         if nflat > tot / 2:
             flat_vars.add(f)
         if nflat == tot:
-            add('WU+UOB', 'all', f, '', 'model', 'info', 'participants with flat signal', f'{nflat}/{tot}',
+            add('+'.join(c.CONDS), 'all', f, '', 'model', 'info', 'participants with flat signal', f'{nflat}/{tot}',
                 'no signal in any participant (constrained degree of freedom); exclude this variable')
         elif nflat > tot / 2:
             live = sorted({f'{k[0]} {k[1]}' for k, v in state.items() if not v.all()})
@@ -350,30 +368,31 @@ def main():
 
     # ---------------- WU vs UOB -----------------------------------------------------------------
     common = [s for s in subjects['WU'] if s in subjects['UOB']]
-    # identity check: is each WU participant closest to the same participant in UOB? (all variables)
-    live = [f for f in files if f not in flat_vars]
-    U = np.array([np.concatenate([means[('UOB', s, f)] for f in live]) for s in subjects['UOB']])
-    for s in common:
-        v = np.concatenate([means[('WU', s, f)] for f in live])
-        d = np.sqrt(((U - v) ** 2).mean(1))
-        order = list(np.argsort(d))
-        rank = order.index(subjects['UOB'].index(s)) + 1
-        if rank > 3:
-            near = ', '.join(f'{subjects["UOB"][k]} ({d[k]:.1f})' for k in order[:3])
-            add('WU vs UOB', s, '', '', 'identity', 'minor', 'rank of same ID among UOB participants', rank,
-                f'WU {s} is only the #{rank} closest match to UOB {s} (RMSD {d[subjects["UOB"].index(s)]:.1f} deg '
-                f'over all variables; closest: {near}). Check the participant labels and the quality of both '
-                'data sets for this participant.')
-            issues[-1]['joint'] = 'all joints'
-    for f in live:
-        d = np.array([rmsd(means[('WU', s, f)], means[('UOB', s, f)]) for s in common])
-        z, dmed = robust_z(d, 0.5)
-        for i, s in enumerate(common):
-            if z[i] > CFG['cond_z'] and d[i] > CFG['cond_min']:
-                diff = means[('WU', s, f)] - means[('UOB', s, f)]
-                add('WU vs UOB', s, cells[('WU', s, f)], '', 'WU_UOB', 'minor', 'RMSD WU-UOB mean (deg)', float(d[i]),
-                    f'z={z[i]:.1f}; WU-UOB mean offset {diff.mean():+.1f} deg (median across participants '
-                    f'{dmed:.1f}). Participant differs between conditions much more than others.')
+    if both:
+        # identity check: is each WU participant closest to the same participant in UOB? (all variables)
+        live = [f for f in files if f not in flat_vars]
+        U = np.array([np.concatenate([means[('UOB', s, f)] for f in live]) for s in subjects['UOB']])
+        for s in common:
+            v = np.concatenate([means[('WU', s, f)] for f in live])
+            d = np.sqrt(((U - v) ** 2).mean(1))
+            order = list(np.argsort(d))
+            rank = order.index(subjects['UOB'].index(s)) + 1
+            if rank > 3:
+                near = ', '.join(f'{subjects["UOB"][k]} ({d[k]:.1f})' for k in order[:3])
+                add('WU vs UOB', s, '', '', 'identity', 'minor', 'rank of same ID among UOB participants', rank,
+                    f'WU {s} is only the #{rank} closest match to UOB {s} (RMSD {d[subjects["UOB"].index(s)]:.1f} deg '
+                    f'over all variables; closest: {near}). Check the participant labels and the quality of both '
+                    'data sets for this participant.')
+                issues[-1]['joint'] = 'all joints'
+        for f in live:
+            d = np.array([rmsd(means[('WU', s, f)], means[('UOB', s, f)]) for s in common])
+            z, dmed = robust_z(d, 0.5)
+            for i, s in enumerate(common):
+                if z[i] > CFG['cond_z'] and d[i] > CFG['cond_min']:
+                    diff = means[('WU', s, f)] - means[('UOB', s, f)]
+                    add('WU vs UOB', s, cells[('WU', s, f)], '', 'WU_UOB', 'minor', 'RMSD WU-UOB mean (deg)', float(d[i]),
+                        f'z={z[i]:.1f}; WU-UOB mean offset {diff.mean():+.1f} deg (median across participants '
+                        f'{dmed:.1f}). Participant differs between conditions much more than others.')
 
     # ---------------- write tables -------------------------------------------------------------
     issues.sort(key=lambda r: (SEV_ORDER[r['severity']], r['subject'], r['condition'], r['check'], r['file'],
@@ -396,10 +415,12 @@ def main():
             M = np.array([means[(cond, s, f)] for s in subjects[cond] for f in files_for(j)])
             group[(cond, j)] = (M.mean(0), M.std(0, ddof=1))
     plot_subject_pages(cells, subjects, flags, dup_sets, group, means)
-    plot_paired_pages(common, means, sds, group, issues)
+    if both:
+        plot_paired_pages(common, means, sds, group, issues)
     for cond in c.CONDS:
         plot_overview(cond, subjects[cond], means, group, subj_flags)
-    plot_group_conditions(common, means)
+    if both:
+        plot_group_conditions(common, means)
     plot_flagged(cells, flags, dup_sets, means)
 
     # summary to stdout

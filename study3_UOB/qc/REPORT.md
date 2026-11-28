@@ -1,5 +1,7 @@
 # Study 3 raw-data quality check: WU (warm-up) vs UOB, markerless, left and right
 
+> **UOB-only version:** `uob/REPORT_UOB.md` (UOB group bands, figures and stride lists only).
+
 Source: `study3_UOB/20261113_WU_UOB_Import.mat` (commit `0f6633f`, with WU P021–P029 included).
 Re-run everything with `python3 run_qc.py && python3 make_report_table.py > results/participant_summary.md`
 (needs numpy, scipy, matplotlib).

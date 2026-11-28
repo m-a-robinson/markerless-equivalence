@@ -1,0 +1,139 @@
+condition,subject,side,stride,n_strides,n_variables_flagged,n_major,worst_rmsd,variables,recommendation
+UOB,P005,left,14,14,1,0,5.1,Hip Adduction (L) (5.1),inspect
+UOB,P005,right,14,14,1,0,7.7,Knee Rotation (R) (7.7),inspect
+UOB,P005,pelvis,14,14,1,1,14.9,Pelvis Rotation (14.9),remove from flagged variable(s) / inspect
+UOB,P006,right,1,14,1,0,4.4,Ankle Dorsiflexion (R) (4.4),inspect
+UOB,P006,right,7,14,1,0,3.6,Ankle Dorsiflexion (R) (3.6),inspect
+UOB,P006,right,10,14,6,4,11.2,Ankle Dorsiflexion (R) (4.6); Ankle Rotation (R) (11.2); Foot Progression (R) (8.1); Hip Adduction (R) (8.7); Hip Rotation (R) (8.0); Knee Varus (R) (5.2),REMOVE stride from all variables
+UOB,P006,right,11,14,1,1,8.6,Hip Rotation (R) (8.6),remove from flagged variable(s) / inspect
+UOB,P007,left,10,13,1,0,4.3,Ankle Inversion (L) (4.3),inspect
+UOB,P007,left,11,13,1,0,4.3,Ankle Inversion (L) (4.3),inspect
+UOB,P007,left,12,13,1,0,6.8,Ankle Rotation (L) (6.8),inspect
+UOB,P007,right,1,13,1,0,4.7,Hip Rotation (R) (4.7),inspect
+UOB,P007,right,10,13,1,0,4.5,Hip Rotation (R) (4.5),inspect
+UOB,P007,right,12,13,2,0,4.9,Hip Rotation (R) (4.7); Knee Flexion (R) (4.9),inspect
+UOB,P008,left,15,15,2,1,15.3,Hip Rotation (L) (15.3); Knee Varus (L) (6.5),REMOVE stride from all variables
+UOB,P008,pelvis,1,15,1,0,3.6,Pelvis Anterior Tilt (3.6),inspect
+UOB,P009,left,8,11,1,1,10.5,Hip Rotation (L) (10.5),remove from flagged variable(s) / inspect
+UOB,P009,left,9,11,2,2,9.2,Knee Flexion (L) (8.3); Knee Varus (L) (9.2),remove from flagged variable(s) / inspect
+UOB,P009,left,10,11,1,0,3.6,Ankle Inversion (L) (3.6),inspect
+UOB,P009,left,11,11,1,0,3.9,Ankle Inversion (L) (3.9),inspect
+UOB,P009,right,1,11,2,2,9.6,Foot Progression (R) (8.3); Hip Rotation (R) (9.6),remove from flagged variable(s) / inspect
+UOB,P009,right,9,11,1,0,6.7,Knee Varus (R) (6.7),inspect
+UOB,P009,right,10,11,1,0,5.1,Knee Varus (R) (5.1),inspect
+UOB,P010,left,7,16,1,0,6.8,Ankle Rotation (L) (6.8),inspect
+UOB,P010,left,11,16,1,0,7.1,Ankle Rotation (L) (7.1),inspect
+UOB,P010,left,12,16,2,2,18.4,Ankle Rotation (L) (12.8); Foot Progression (L) (18.4),REMOVE stride from all variables
+UOB,P010,right,7,16,1,0,7.7,Knee Flexion (R) (7.7),inspect
+UOB,P010,right,13,16,1,0,8.0,Knee Flexion (R) (8.0),inspect
+UOB,P010,pelvis,7,16,1,1,17.4,Pelvis Rotation (17.4),REMOVE stride from all variables
+UOB,P010,pelvis,11,16,1,1,34.5,Pelvis Rotation (34.5),REMOVE stride from all variables
+UOB,P010,pelvis,13,16,2,1,60.2,Pelvis Obliquity (5.0); Pelvis Rotation (60.2),REMOVE stride from all variables
+UOB,P011,left,1,23,2,1,10.4,Ankle Dorsiflexion (L) (6.4); Hip Adduction (L) (10.4),remove from flagged variable(s) / inspect
+UOB,P011,left,2,23,1,0,7.2,Hip Adduction (L) (7.2),inspect
+UOB,P011,left,21,23,1,1,8.4,Foot Progression (L) (8.4),remove from flagged variable(s) / inspect
+UOB,P011,right,1,23,4,4,9.6,Hip Flexion (R) (9.6); Hip Adduction (R) (8.4); Hip Rotation (R) (8.8); Knee Flexion (R) (8.8),REMOVE stride from all variables
+UOB,P011,right,2,23,2,0,7.6,Hip Rotation (R) (6.2); Knee Flexion (R) (7.6),inspect
+UOB,P011,pelvis,1,23,1,1,10.4,Pelvis Obliquity (10.4),remove from flagged variable(s) / inspect
+UOB,P012,left,6,15,1,0,4.5,Knee Varus (L) (4.5),inspect
+UOB,P012,left,13,15,1,0,6.3,Ankle Inversion (L) (6.3),inspect
+UOB,P012,left,14,15,1,0,5.6,Ankle Inversion (L) (5.6),inspect
+UOB,P012,left,15,15,1,0,5.9,Ankle Inversion (L) (5.9),inspect
+UOB,P012,right,6,15,3,2,8.7,Ankle Rotation (R) (6.7); Hip Flexion (R) (8.1); Hip Rotation (R) (8.7),REMOVE stride from all variables
+UOB,P012,pelvis,3,15,1,1,11.6,Pelvis Rotation (11.6),remove from flagged variable(s) / inspect
+UOB,P012,pelvis,6,15,2,1,8.4,Pelvis Anterior Tilt (8.4); Pelvis Obliquity (5.3),remove from flagged variable(s) / inspect
+UOB,P013,left,8,18,1,0,7.4,Hip Rotation (L) (7.4),inspect
+UOB,P013,right,7,18,2,1,9.4,Ankle Rotation (R) (9.4); Knee Varus (R) (5.8),remove from flagged variable(s) / inspect
+UOB,P013,pelvis,7,16,2,1,18.8,Pelvis Anterior Tilt (4.3); Pelvis Rotation (18.8),REMOVE stride from all variables
+UOB,P014,left,8,19,1,1,10.4,Hip Flexion (L) (10.4),remove from flagged variable(s) / inspect
+UOB,P014,left,17,19,2,2,16.3,Ankle Rotation (L) (9.9); Foot Progression (L) (16.3),REMOVE stride from all variables
+UOB,P014,left,18,19,1,1,14.0,Foot Progression (L) (14.0),remove from flagged variable(s) / inspect
+UOB,P014,right,1,19,2,0,7.2,Ankle Dorsiflexion (R) (7.2); Knee Flexion (R) (6.7),inspect
+UOB,P014,right,18,19,1,1,10.2,Ankle Rotation (R) (10.2),remove from flagged variable(s) / inspect
+UOB,P014,pelvis,8,19,1,0,4.9,Pelvis Anterior Tilt (4.9),inspect
+UOB,P014,pelvis,16,19,1,1,30.0,Pelvis Rotation (30.0),REMOVE stride from all variables
+UOB,P014,pelvis,17,19,1,1,31.6,Pelvis Rotation (31.6),REMOVE stride from all variables
+UOB,P014,pelvis,18,19,1,1,41.6,Pelvis Rotation (41.6),REMOVE stride from all variables
+UOB,P015,left,7,15,4,0,7.4,Ankle Dorsiflexion (L) (4.4); Hip Flexion (L) (4.7); Hip Rotation (L) (7.4); Knee Varus (L) (5.7),REMOVE stride from all variables
+UOB,P015,left,14,15,1,0,3.9,Hip Flexion (L) (3.9),inspect
+UOB,P015,left,15,15,6,2,11.0,Ankle Dorsiflexion (L) (5.1); Ankle Rotation (L) (11.0); Hip Flexion (L) (7.6); Hip Rotation (L) (8.3); Knee Flexion (L) (6.2); Knee Varus (L) (5.5),REMOVE stride from all variables
+UOB,P015,right,17,17,1,0,6.8,Hip Flexion (R) (6.8),inspect
+UOB,P015,pelvis,17,17,2,1,8.7,Pelvis Anterior Tilt (4.1); Pelvis Rotation (8.7),remove from flagged variable(s) / inspect
+UOB,P016,left,8,19,1,1,8.9,Hip Rotation (L) (8.9),remove from flagged variable(s) / inspect
+UOB,P016,left,16,19,2,2,10.2,Ankle Rotation (L) (10.2); Foot Progression (L) (9.1),remove from flagged variable(s) / inspect
+UOB,P016,right,1,19,1,1,9.8,Foot Progression (R) (9.8),remove from flagged variable(s) / inspect
+UOB,P016,right,3,19,1,0,6.5,Ankle Inversion (R) (6.5),inspect
+UOB,P016,right,17,19,1,0,6.1,Hip Flexion (R) (6.1),inspect
+UOB,P016,pelvis,5,19,1,0,3.1,Pelvis Anterior Tilt (3.1),inspect
+UOB,P016,pelvis,17,19,1,0,4.5,Pelvis Anterior Tilt (4.5),inspect
+UOB,P017,left,12,16,1,0,3.3,Ankle Dorsiflexion (L) (3.3),inspect
+UOB,P017,left,13,16,1,0,4.2,Ankle Dorsiflexion (L) (4.2),inspect
+UOB,P017,left,14,16,1,0,5.4,Ankle Rotation (L) (5.4),inspect
+UOB,P017,left,15,16,1,0,3.6,Ankle Dorsiflexion (L) (3.6),inspect
+UOB,P017,right,14,16,2,0,4.3,Hip Flexion (R) (4.3); Knee Varus (R) (4.3),inspect
+UOB,P017,pelvis,15,16,1,1,9.2,Pelvis Rotation (9.2),remove from flagged variable(s) / inspect
+UOB,P018,left,3,14,1,0,5.4,Ankle Rotation (L) (5.4),inspect
+UOB,P018,left,10,14,1,0,6.9,Hip Flexion (L) (6.9),inspect
+UOB,P018,right,10,14,3,0,6.7,Ankle Rotation (R) (6.7); Hip Flexion (R) (5.8); Hip Rotation (R) (6.7),REMOVE stride from all variables
+UOB,P018,right,11,14,2,0,6.1,Hip Flexion (R) (6.1); Hip Rotation (R) (4.9),inspect
+UOB,P018,right,12,14,1,0,6.4,Foot Progression (R) (6.4),inspect
+UOB,P018,pelvis,10,14,1,0,6.4,Pelvis Anterior Tilt (6.4),inspect
+UOB,P019,left,9,12,1,0,3.4,Ankle Dorsiflexion (L) (3.4),inspect
+UOB,P019,right,11,12,1,1,9.3,Ankle Rotation (R) (9.3),remove from flagged variable(s) / inspect
+UOB,P021,left,6,19,1,0,7.9,Knee Flexion (L) (7.9),inspect
+UOB,P021,right,7,19,2,0,7.0,Ankle Dorsiflexion (R) (4.8); Knee Flexion (R) (7.0),inspect
+UOB,P021,pelvis,12,19,1,1,23.7,Pelvis Rotation (23.7),REMOVE stride from all variables
+UOB,P022,left,1,17,2,1,8.9,Hip Flexion (L) (7.9); Hip Adduction (L) (8.9),remove from flagged variable(s) / inspect
+UOB,P022,left,14,17,3,0,6.8,Foot Progression (L) (6.8); Hip Flexion (L) (4.8); Knee Varus (L) (5.1),REMOVE stride from all variables
+UOB,P022,right,1,17,3,0,7.2,Ankle Rotation (R) (6.1); Hip Flexion (R) (7.2); Hip Adduction (R) (6.9),REMOVE stride from all variables
+UOB,P022,right,8,17,2,0,5.4,Ankle Rotation (R) (5.4); Hip Adduction (R) (3.8),inspect
+UOB,P022,right,14,17,1,0,3.9,Hip Adduction (R) (3.9),inspect
+UOB,P022,pelvis,1,17,2,0,6.2,Pelvis Anterior Tilt (4.3); Pelvis Obliquity (6.2),inspect
+UOB,P022,pelvis,13,17,1,1,9.2,Pelvis Rotation (9.2),remove from flagged variable(s) / inspect
+UOB,P022,pelvis,15,17,1,0,7.0,Pelvis Rotation (7.0),inspect
+UOB,P022,pelvis,17,17,1,1,15.6,Pelvis Rotation (15.6),REMOVE stride from all variables
+UOB,P023,left,1,15,3,3,14.7,Ankle Rotation (L) (10.9); Hip Flexion (L) (14.7); Knee Flexion (L) (12.2),REMOVE stride from all variables
+UOB,P023,left,2,15,1,1,14.0,Ankle Rotation (L) (14.0),remove from flagged variable(s) / inspect
+UOB,P023,left,8,15,1,1,8.9,Knee Flexion (L) (8.9),remove from flagged variable(s) / inspect
+UOB,P023,right,1,15,1,1,10.2,Ankle Dorsiflexion (R) (10.2),remove from flagged variable(s) / inspect
+UOB,P023,right,2,15,3,2,13.7,Ankle Dorsiflexion (R) (8.6); Ankle Inversion (R) (6.3); Knee Flexion (R) (13.7),REMOVE stride from all variables
+UOB,P024,left,16,20,2,1,8.3,Hip Adduction (L) (8.3); Knee Flexion (L) (7.7),remove from flagged variable(s) / inspect
+UOB,P024,left,20,20,1,1,8.4,Knee Flexion (L) (8.4),remove from flagged variable(s) / inspect
+UOB,P024,right,8,20,1,0,5.8,Hip Rotation (R) (5.8),inspect
+UOB,P024,right,15,20,1,0,4.9,Hip Adduction (R) (4.9),inspect
+UOB,P024,right,16,20,2,2,9.7,Hip Adduction (R) (9.7); Knee Flexion (R) (9.5),remove from flagged variable(s) / inspect
+UOB,P024,right,17,20,1,0,4.3,Hip Rotation (R) (4.3),inspect
+UOB,P024,right,19,20,1,0,4.5,Knee Flexion (R) (4.5),inspect
+UOB,P025,left,1,15,1,0,5.9,Hip Flexion (L) (5.9),inspect
+UOB,P025,left,8,15,1,0,6.2,Knee Varus (L) (6.2),inspect
+UOB,P025,left,13,15,1,0,5.1,Ankle Inversion (L) (5.1),inspect
+UOB,P025,right,8,16,1,1,9.8,Hip Rotation (R) (9.8),remove from flagged variable(s) / inspect
+UOB,P025,right,15,16,1,0,4.9,Hip Adduction (R) (4.9),inspect
+UOB,P025,pelvis,2,16,1,0,5.2,Pelvis Anterior Tilt (5.2),inspect
+UOB,P025,pelvis,5,16,1,1,11.0,Pelvis Rotation (11.0),remove from flagged variable(s) / inspect
+UOB,P026,left,1,15,1,1,8.3,Hip Adduction (L) (8.3),remove from flagged variable(s) / inspect
+UOB,P026,left,5,15,1,0,7.5,Hip Flexion (L) (7.5),inspect
+UOB,P026,left,12,15,1,1,9.3,Hip Adduction (L) (9.3),remove from flagged variable(s) / inspect
+UOB,P026,right,12,15,1,1,8.9,Hip Rotation (R) (8.9),remove from flagged variable(s) / inspect
+UOB,P026,pelvis,15,15,1,0,7.1,Pelvis Obliquity (7.1),inspect
+UOB,P027,left,1,16,2,0,4.9,Ankle Dorsiflexion (L) (4.4); Hip Rotation (L) (4.9),inspect
+UOB,P027,left,4,16,1,0,4.3,Hip Rotation (L) (4.3),inspect
+UOB,P027,left,7,16,1,1,8.3,Foot Progression (L) (8.3),remove from flagged variable(s) / inspect
+UOB,P027,left,11,16,1,0,4.9,Ankle Inversion (L) (4.9),inspect
+UOB,P027,left,13,16,1,1,10.7,Hip Flexion (L) (10.7),remove from flagged variable(s) / inspect
+UOB,P027,left,14,16,1,0,4.1,Ankle Dorsiflexion (L) (4.1),inspect
+UOB,P027,left,15,16,1,0,4.7,Ankle Inversion (L) (4.7),inspect
+UOB,P027,right,7,16,1,0,6.2,Knee Flexion (R) (6.2),inspect
+UOB,P027,right,11,16,1,0,3.3,Knee Varus (R) (3.3),inspect
+UOB,P027,right,13,16,1,0,7.6,Hip Flexion (R) (7.6),inspect
+UOB,P027,pelvis,13,16,2,0,4.7,Pelvis Anterior Tilt (4.7); Pelvis Obliquity (4.3),inspect
+UOB,P028,left,1,14,1,1,9.7,Hip Adduction (L) (9.7),remove from flagged variable(s) / inspect
+UOB,P028,left,7,14,2,2,10.6,Ankle Inversion (L) (10.6); Hip Rotation (L) (10.4),remove from flagged variable(s) / inspect
+UOB,P028,right,5,14,1,1,12.9,Foot Progression (R) (12.9),remove from flagged variable(s) / inspect
+UOB,P028,pelvis,6,14,1,1,18.8,Pelvis Anterior Tilt (18.8),REMOVE stride from all variables
+UOB,P028,pelvis,7,14,1,1,18.3,Pelvis Anterior Tilt (18.3),REMOVE stride from all variables
+UOB,P029,left,13,16,1,1,8.4,Hip Flexion (L) (8.4),remove from flagged variable(s) / inspect
+UOB,P029,right,1,16,2,0,6.6,Ankle Dorsiflexion (R) (5.3); Hip Rotation (R) (6.6),inspect
+UOB,P029,right,13,16,1,0,7.5,Hip Flexion (R) (7.5),inspect
+UOB,P029,pelvis,13,16,1,0,5.1,Pelvis Anterior Tilt (5.1),inspect
+UOB,P029,pelvis,16,16,1,1,12.4,Pelvis Rotation (12.4),remove from flagged variable(s) / inspect

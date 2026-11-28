@@ -1,10 +1,14 @@
-"""Per-participant summary table (markdown) from the QC outputs. Usage: python3 make_report_table.py > table.md"""
+"""Per-participant summary table (markdown) from the QC outputs.
+Usage: python3 make_report_table.py [results_dir] > table.md     (default results_dir: results)"""
 import csv
+import sys
 from collections import defaultdict
+from pathlib import Path
 
-R = list(csv.DictReader(open('results/qc_issues.csv')))
-C = list(csv.DictReader(open('results/stride_counts.csv')))
-Rec = list(csv.DictReader(open('results/stride_recommendations.csv')))
+D = Path(sys.argv[1] if len(sys.argv) > 1 else 'results')
+R = list(csv.DictReader(open(D / 'qc_issues.csv')))
+C = list(csv.DictReader(open(D / 'stride_counts.csv')))
+Rec = list(csv.DictReader(open(D / 'stride_recommendations.csv')))
 cnt = {}
 for r in C:
     if r['file'] in ('LKXV', 'RKXV', 'PEXV'):
@@ -22,7 +26,7 @@ for r in R:
     if r['check'] == 'participant':
         lab = ('high variability: ' if 'within' in r['metric'] else 'mean outlier: ') + j
     elif r['check'] == 'duplicate':
-        lab = ('**copied trial (both conds)**' if '+' in r['condition'] else
+        lab = ('**trial copied between conditions**' if 'across conditions' in r['metric'] else
                f'duplicate strides ({j.replace("all ", "").replace(" joints", "")})')
     elif r['check'] == 'structure':
         lab = 'pelvis export mismatch' if 'Pelvis' in j else 'low stride count'
