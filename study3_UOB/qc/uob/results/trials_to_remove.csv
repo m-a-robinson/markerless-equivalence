@@ -1,0 +1,68 @@
+subject,trial,removed_from_tier,L_strides,R_strides,pelvis_strides,n_L,n_R,reason_gross,reason_major,reason_minor
+P005,5,major,14,14,14,1,1,,P14 Pelvis Rotation RMSD 14.89°,L14 Hip Adduction (L) RMSD 5.11°; R14 Knee Rotation (R) RMSD 7.71°
+P006,1,strict,1 2 3,1 2 3 4,1 2 3 4,3,4,,,R1 Ankle Dorsiflexion (R) RMSD 4.42°
+P006,3,gross,7 8 9 10,7 8 9 10,7 8 9 10,4,4,R10 whole stride (6 variables),R10 Ankle Rotation (R) RMSD 11.25°; R10 Foot Progression (R) RMSD 8.12°; R10 Hip Adduction (R) RMSD 8.71°; R10 Hip Rotation (R) RMSD 8.04°,R10 Ankle Dorsiflexion (R) RMSD 4.56°; R10 Knee Varus (R) RMSD 5.24°; R7 Ankle Dorsiflexion (R) RMSD 3.64°
+P006,4,major,11 12 13 14,11 12 13 14,11 12 13 14,4,4,,R11 Hip Rotation (R) RMSD 8.55°,
+P007,1,strict,1 2 3,1 2 3,1 2 3,3,3,,,R1 Hip Rotation (R) RMSD 4.67°
+P007,4,strict,10 11,10 11,10 11,2,2,,,L10 Ankle Inversion (L) RMSD 4.28°; L11 Ankle Inversion (L) RMSD 4.34°; R10 Hip Rotation (R) RMSD 4.49°
+P007,5,strict,12 13,12 13,12 13,2,2,,,L12 Ankle Rotation (L) RMSD 6.81°; R12 Hip Rotation (R) RMSD 4.74°; R12 Knee Flexion (R) RMSD 4.95°
+P008,1,strict,1 2 3,1 2 3,1 2 3,3,3,,,P1 Pelvis Anterior Tilt RMSD 3.63°
+P008,4,gross,12 13 14 15,12 13 14 15,12 13 14 15,4,4,L15 Hip Rotation (L) RMSD 15.32°,,L15 Knee Varus (L) RMSD 6.47°
+P009,1,major,1 2 3 4,1 2 3 4,1 2 3 4,4,4,,R1 Foot Progression (R) RMSD 8.35°; R1 Hip Rotation (R) RMSD 9.57°,
+P009,2,major,5 6 7 8,5 6 7 8,5 6 7 8,4,4,,L8 Hip Rotation (L) RMSD 10.49°,
+P009,3,major,9 10 11,9 10 11,9 10 11,3,3,,L9 Knee Flexion (L) RMSD 8.29°; L9 Knee Varus (L) RMSD 9.19°,L10 Ankle Inversion (L) RMSD 3.60°; L11 Ankle Inversion (L) RMSD 3.88°; R10 Knee Varus (R) RMSD 5.07°; R9 Knee Varus (R) RMSD 6.68°
+P010,3,gross,7 8 9,7 8 9,7 8 9,3,3,P7 Pelvis Rotation RMSD 17.36°,,L7 Ankle Rotation (L) RMSD 6.78°; R7 Knee Flexion (R) RMSD 7.67°
+P010,4,gross,10 11 12,10 11 13,10 11 13,3,3,L12 Foot Progression (L) RMSD 18.38°; P11 Pelvis Rotation RMSD 34.50°; P13 Pelvis Rotation RMSD 60.22°,L12 Ankle Rotation (L) RMSD 12.81°,P13 Pelvis Obliquity RMSD 5.01°; L11 Ankle Rotation (L) RMSD 7.10°; R13 Knee Flexion (R) RMSD 7.96°
+P011,1,gross,1 2 6,1 2 4 6,1 2 4 6,3,4,R1 whole stride (4 variables),R1 Hip Flexion (R) RMSD 9.58°; R1 Hip Adduction (R) RMSD 8.43°; R1 Hip Rotation (R) RMSD 8.78°; R1 Knee Flexion (R) RMSD 8.77°; L1 Hip Adduction (L) RMSD 10.36°; P1 Pelvis Obliquity RMSD 10.42°,L1 Ankle Dorsiflexion (L) RMSD 6.44°; L2 Hip Adduction (L) RMSD 7.21°; R2 Hip Rotation (R) RMSD 6.18°; R2 Knee Flexion (R) RMSD 7.65°
+P011,10,major,21 22 23,21 22 23,21 22 23,3,3,,L21 Foot Progression (L) RMSD 8.39°,
+P012,1,major,1 2 3,1 2 3,1 2 3,3,3,,P3 Pelvis Rotation RMSD 11.57°,
+P012,2,gross,4 5 6,4 5 6,4 5 6,3,3,R6 whole stride (3 variables),R6 Hip Flexion (R) RMSD 8.13°; R6 Hip Rotation (R) RMSD 8.74°; P6 Pelvis Anterior Tilt RMSD 8.41°,R6 Ankle Rotation (R) RMSD 6.66°; P6 Pelvis Obliquity RMSD 5.29°; L6 Knee Varus (L) RMSD 4.51°
+P012,5,strict,13 14 15,13 14 15,13 14 15,3,3,,,L13 Ankle Inversion (L) RMSD 6.30°; L14 Ankle Inversion (L) RMSD 5.61°; L15 Ankle Inversion (L) RMSD 5.86°
+P013,2,gross,4 5 6 7,4 5 6 7,4 5 6 7,4,4,P7 Pelvis Rotation RMSD 18.79°,R7 Ankle Rotation (R) RMSD 9.43°,P7 Pelvis Anterior Tilt RMSD 4.34°; R7 Knee Varus (R) RMSD 5.80°
+P013,3,strict,8 9 10,8 9 10,8 9 10,3,3,,,L8 Hip Rotation (L) RMSD 7.43°
+P013,5,gross,15 16,15 16,15 16,2,2,copied WU trial (identical to WU strides),,
+P014,1,strict,1 2 3 4,1 2 3 4,1 2 3 4,4,4,,,R1 Ankle Dorsiflexion (R) RMSD 7.21°; R1 Knee Flexion (R) RMSD 6.69°
+P014,3,major,8 9 10 11,8 9 10 11,8 9 10 11,4,4,,L8 Hip Flexion (L) RMSD 10.43°,P8 Pelvis Anterior Tilt RMSD 4.92°
+P014,5,gross,16 17 18 19,16 17 18 19,16 17 18 19,4,4,L17 Foot Progression (L) RMSD 16.26°; P16 Pelvis Rotation RMSD 30.00°; P17 Pelvis Rotation RMSD 31.59°; P18 Pelvis Rotation RMSD 41.60°,L17 Ankle Rotation (L) RMSD 9.95°; L18 Foot Progression (L) RMSD 14.00°; R18 Ankle Rotation (R) RMSD 10.25°,
+P015,2,gross,4 5 6 7,4 5 6 7,4 5 6 7,4,4,L7 whole stride (4 variables),,L7 Ankle Dorsiflexion (L) RMSD 4.38°; L7 Hip Flexion (L) RMSD 4.72°; L7 Hip Rotation (L) RMSD 7.44°; L7 Knee Varus (L) RMSD 5.66°
+P015,4,gross,12 13 14 15,12 13 14 17,12 13 14 17,4,4,L15 whole stride (6 variables),L15 Ankle Rotation (L) RMSD 11.00°; L15 Hip Rotation (L) RMSD 8.33°; P17 Pelvis Rotation RMSD 8.74°,L15 Ankle Dorsiflexion (L) RMSD 5.10°; L15 Hip Flexion (L) RMSD 7.60°; L15 Knee Flexion (L) RMSD 6.19°; L15 Knee Varus (L) RMSD 5.48°; P17 Pelvis Anterior Tilt RMSD 4.06°; L14 Hip Flexion (L) RMSD 3.89°; R17 Hip Flexion (R) RMSD 6.76°
+P016,1,major,1 2 3 4,1 2 3 4,1 2 3 4,4,4,,R1 Foot Progression (R) RMSD 9.83°,R3 Ankle Inversion (R) RMSD 6.50°
+P016,2,major,5 6 7 8,5 6 7 8,5 6 7 8,4,4,,L8 Hip Rotation (L) RMSD 8.86°,P5 Pelvis Anterior Tilt RMSD 3.09°
+P016,4,major,13 14 15 16,13 14 15 16,13 14 15 16,4,4,,L16 Ankle Rotation (L) RMSD 10.18°; L16 Foot Progression (L) RMSD 9.05°,
+P016,5,strict,17 18 19,17 18 19,17 18 19,3,3,,,P17 Pelvis Anterior Tilt RMSD 4.46°; R17 Hip Flexion (R) RMSD 6.14°
+P017,4,strict,11 12 13,11 12 13,11 12 13,3,3,,,L12 Ankle Dorsiflexion (L) RMSD 3.28°; L13 Ankle Dorsiflexion (L) RMSD 4.18°
+P017,5,major,14 15 16,14 15 16,14 15 16,3,3,,P15 Pelvis Rotation RMSD 9.22°,L15 Ankle Dorsiflexion (L) RMSD 3.55°; L14 Ankle Rotation (L) RMSD 5.43°; R14 Hip Flexion (R) RMSD 4.29°; R14 Knee Varus (R) RMSD 4.31°
+P018,1,strict,1 2 3,1 2 3,1 2 3,3,3,,,L3 Ankle Rotation (L) RMSD 5.36°
+P018,4,gross,7 8 9 10,7 8 9 10,7 8 9 10,4,4,R10 whole stride (3 variables),,R10 Ankle Rotation (R) RMSD 6.67°; R10 Hip Flexion (R) RMSD 5.83°; R10 Hip Rotation (R) RMSD 6.71°; L10 Hip Flexion (L) RMSD 6.90°; P10 Pelvis Anterior Tilt RMSD 6.45°
+P018,5,strict,11 12 13 14,11 12 13 14,11 12 13 14,4,4,,,R12 Foot Progression (R) RMSD 6.45°; R11 Hip Flexion (R) RMSD 6.14°; R11 Hip Rotation (R) RMSD 4.85°
+P019,4,major,9 10 11 12,9 10 11 12,9 10 11 12,4,4,,R11 Ankle Rotation (R) RMSD 9.35°,L9 Ankle Dorsiflexion (L) RMSD 3.44°
+P021,2,strict,5 6 7,5 6 7,5 6 7,3,3,,,L6 Knee Flexion (L) RMSD 7.86°; R7 Ankle Dorsiflexion (R) RMSD 4.85°; R7 Knee Flexion (R) RMSD 6.98°
+P021,4,gross,12 13 14 15,12 13 14 15,12 13 14 15,4,4,P12 Pelvis Rotation RMSD 23.67°,,
+P022,1,gross,1,1,1,1,1,R1 whole stride (3 variables),L1 Hip Adduction (L) RMSD 8.89°,R1 Ankle Rotation (R) RMSD 6.11°; R1 Hip Flexion (R) RMSD 7.16°; R1 Hip Adduction (R) RMSD 6.91°; L1 Hip Flexion (L) RMSD 7.91°; P1 Pelvis Anterior Tilt RMSD 4.32°; P1 Pelvis Obliquity RMSD 6.15°
+P022,4,strict,5 6 7 8,5 6 7 8,5 6 7 8,4,4,,,R8 Ankle Rotation (R) RMSD 5.36°; R8 Hip Adduction (R) RMSD 3.78°
+P022,6,major,11 12 13,11 12 13,11 12 13,3,3,,P13 Pelvis Rotation RMSD 9.19°,
+P022,7,gross,14 15 16 17,14 15 16 17,14 15 16 17,4,4,L14 whole stride (3 variables); P17 Pelvis Rotation RMSD 15.58°,,L14 Foot Progression (L) RMSD 6.79°; L14 Hip Flexion (L) RMSD 4.77°; L14 Knee Varus (L) RMSD 5.08°; P15 Pelvis Rotation RMSD 6.97°; R14 Hip Adduction (R) RMSD 3.92°
+P023,1,gross,1 2,1 2,1 2,2,2,L1 whole stride (3 variables); R2 whole stride (3 variables),L1 Ankle Rotation (L) RMSD 10.90°; L1 Hip Flexion (L) RMSD 14.74°; L1 Knee Flexion (L) RMSD 12.24°; R2 Ankle Dorsiflexion (R) RMSD 8.62°; R2 Knee Flexion (R) RMSD 13.71°; L2 Ankle Rotation (L) RMSD 14.00°; R1 Ankle Dorsiflexion (R) RMSD 10.22°,R2 Ankle Inversion (R) RMSD 6.28°
+P023,3,major,7 8,7 8,7 8,2,2,,L8 Knee Flexion (L) RMSD 8.94°,
+P024,2,strict,5 6 7 8,5 6 7 8,5 6 7 8,4,4,,,R8 Hip Rotation (R) RMSD 5.83°
+P024,4,major,13 14 15 16,13 14 15 16,13 14 15 16,4,4,,L16 Hip Adduction (L) RMSD 8.35°; R16 Hip Adduction (R) RMSD 9.74°; R16 Knee Flexion (R) RMSD 9.55°,L16 Knee Flexion (L) RMSD 7.68°; R15 Hip Adduction (R) RMSD 4.89°
+P024,5,major,17 18 19 20,17 18 19 20,17 18 19 20,4,4,,L20 Knee Flexion (L) RMSD 8.36°,R17 Hip Rotation (R) RMSD 4.29°; R19 Knee Flexion (R) RMSD 4.46°
+P025,1,strict,1,1,1,1,1,,,L1 Hip Flexion (L) RMSD 5.85°
+P025,2,strict,2 3,2 3 4,2 3 4,2,3,,,P2 Pelvis Anterior Tilt RMSD 5.17°
+P025,3,major,4 5 6 7,5 6 7 8,5 6 7 8,4,4,,P5 Pelvis Rotation RMSD 11.01°; R8 Hip Rotation (R) RMSD 9.82°,
+P025,4,strict,8 9 10,9 10 11,9 10 11,3,3,,,L8 Knee Varus (L) RMSD 6.25°
+P025,5,strict,11 12 13,12 13 14,12 13 14,3,3,,,L13 Ankle Inversion (L) RMSD 5.11°
+P025,6,strict,14 15,15 16,15 16,2,2,,,R15 Hip Adduction (R) RMSD 4.93°
+P026,1,major,1 2,1 2,1 2,2,2,,L1 Hip Adduction (L) RMSD 8.35°,
+P026,3,strict,5 6 7 8,5 6 7 8,5 6 7 8,4,4,,,L5 Hip Flexion (L) RMSD 7.49°
+P026,5,major,12 13 14 15,12 13 14 15,12 13 14 15,4,4,,L12 Hip Adduction (L) RMSD 9.34°; R12 Hip Rotation (R) RMSD 8.86°,P15 Pelvis Obliquity RMSD 7.12°
+P027,1,strict,1 2 3,1 2 3,1 2 3,3,3,,,L1 Ankle Dorsiflexion (L) RMSD 4.36°; L1 Hip Rotation (L) RMSD 4.91°
+P027,2,major,4 5 6 7,4 5 6 7,4 5 6 7,4,4,,L7 Foot Progression (L) RMSD 8.28°,L4 Hip Rotation (L) RMSD 4.29°; R7 Knee Flexion (R) RMSD 6.20°
+P027,4,strict,11 12,11 12,11 12,2,2,,,L11 Ankle Inversion (L) RMSD 4.92°; R11 Knee Varus (R) RMSD 3.28°
+P027,5,major,13 14 15 16,13 14 15 16,13 14 15 16,4,4,,L13 Hip Flexion (L) RMSD 10.66°,L14 Ankle Dorsiflexion (L) RMSD 4.13°; L15 Ankle Inversion (L) RMSD 4.70°; P13 Pelvis Anterior Tilt RMSD 4.68°; P13 Pelvis Obliquity RMSD 4.34°; R13 Hip Flexion (R) RMSD 7.61°
+P028,1,major,1 2 3,1 2 3,1 2 3,3,3,,L1 Hip Adduction (L) RMSD 9.66°,
+P028,3,major,5,5,5,1,1,,R5 Foot Progression (R) RMSD 12.91°,
+P028,4,gross,6,6,6,1,1,P6 Pelvis Anterior Tilt RMSD 18.77°,,
+P028,5,gross,7,7,7,1,1,P7 Pelvis Anterior Tilt RMSD 18.26°,L7 Ankle Inversion (L) RMSD 10.57°; L7 Hip Rotation (L) RMSD 10.36°,
+P029,1,strict,1 2 3 4,1 2 3 4,1 2 3 4,4,4,,,R1 Ankle Dorsiflexion (R) RMSD 5.27°; R1 Hip Rotation (R) RMSD 6.63°
+P029,5,major,13 14 15 16,13 14 15 16,13 14 15 16,4,4,,L13 Hip Flexion (L) RMSD 8.43°; P16 Pelvis Rotation RMSD 12.38°,P13 Pelvis Anterior Tilt RMSD 5.13°; R13 Hip Flexion (R) RMSD 7.45°
