@@ -1,5 +1,7 @@
 # Study 3 raw-data quality check: UOB only (markerless, left and right)
 
+> **Trial-level removal** (remove every trial that contains an outlier, and the L/R cycles that remain): see `TRIAL_REMOVAL.md`.
+
 Source: `study3_UOB/20261113_WU_UOB_Import.mat`, `uob_data`. Re-run from `study3_UOB/qc/` with:
 
 ```bash
