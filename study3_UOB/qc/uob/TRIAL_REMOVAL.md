@@ -1,6 +1,6 @@
-# Study 3 UOB: trials to remove and gait cycles remaining
+# Study 3 UOB: cycles and trials to remove, gait cycles remaining
 
-> **Interactive review:** the UOB Trial Review artifact (https://claude.ai/artifact/Jb1G15Qo8yPV3CA5qjfgnB) shows every cycle by trial and keeps the shared list of excluded trials.
+> **Interactive review:** the UOB Trial Review artifact (https://claude.ai/artifact/Jb1G15Qo8yPV3CA5qjfgnB) shows every cycle by trial and keeps the shared list of excluded cycles.
 > This page is the automated suggestion to start from.
 
 **Rule:** if any cycle of a trial is an outlier in any variable (L, R or pelvis), the whole trial is removed: all of its L, R and pelvis cycles, in every variable.
@@ -12,6 +12,52 @@ Re-run from `study3_UOB/qc/`:
 ```bash
 python3 run_qc.py --conds UOB --out uob && python3 trial_removal.py && python3 build_review_data.py
 ```
+
+## Cycle-level exclusion (current approach)
+
+Exclusions are now made **per gait cycle, not per trial**, in the UOB Trial Review artifact.
+A cycle is identified by participant, side, trial and its position within that trial in the export.
+V3D's own `G<k>` labels repeat within a trial for P011 and P015, so they can't serve as the ID.
+Excluding a right cycle also excludes the pelvis cycle cut from the same right-side events.
+
+Removing only the QC-flagged cycles costs far less than removing whole trials:
+
+| Cycles removed if flagged as … | L+R cycles removed | Participants with < 10 L or R |
+|---|---|---|
+| **A: gross error (suggested)** | 28 | 0 |
+| B: major or worse | 64 | 1: P009 |
+| C: any flag | 129 | 3: P007, P009, P027 |
+
+| Participant | L / R unique | A: L / R kept | B: L / R kept | C: L / R kept |
+|---|---|---|---|---|
+| P005 | 11 / 13 | 11 / 13 | 11 / 12 | 10 / 12 |
+| P006 | 13 / 14 | 13 / 13 | 13 / 12 | 13 / 10 |
+| P007 | 12 / 13 | 12 / 13 | 12 / 13 | 9 / 10 ⚠ |
+| P008 | 15 / 15 | 14 / 15 | 14 / 15 | 14 / 14 |
+| P009 | 11 / 11 | 11 / 11 | 9 / 10 ⚠ | 7 / 8 ⚠ |
+| P010 | 14 / 15 | 13 / 12 | 13 / 12 | 11 / 12 |
+| P011 | 16 / 17 | 16 / 16 | 14 / 16 | 13 / 15 |
+| P012 | 15 / 15 | 15 / 14 | 15 / 13 | 11 / 13 |
+| P013 | 18 / 18 | 16 / 15 | 16 / 15 | 15 / 15 |
+| P014 | 19 / 19 | 18 / 16 | 16 / 16 | 16 / 14 |
+| P015 | 15 / 15 | 13 / 15 | 13 / 14 | 12 / 14 |
+| P016 | 19 / 19 | 19 / 19 | 17 / 18 | 17 / 15 |
+| P017 | 16 / 16 | 16 / 16 | 16 / 15 | 12 / 14 |
+| P018 | 14 / 14 | 14 / 13 | 14 / 13 | 12 / 11 |
+| P019 | 12 / 12 | 12 / 12 | 12 / 11 | 11 / 11 |
+| P021 | 19 / 19 | 19 / 18 | 19 / 18 | 18 / 17 |
+| P022 | 17 / 17 | 16 / 15 | 15 / 14 | 15 / 11 |
+| P023 | 15 / 15 | 14 / 14 | 12 / 13 | 12 / 13 |
+| P024 | 20 / 20 | 20 / 20 | 18 / 19 | 18 / 15 |
+| P025 | 15 / 16 | 15 / 16 | 15 / 14 | 12 / 12 |
+| P026 | 15 / 15 | 15 / 15 | 13 / 14 | 12 / 13 |
+| P027 | 16 / 16 | 16 / 16 | 14 / 16 | 9 / 13 ⚠ |
+| P028 | 14 / 14 | 14 / 12 | 12 / 11 | 12 / 11 |
+| P029 | 16 / 16 | 16 / 16 | 15 / 15 | 15 / 13 |
+
+The artifact's **Exclude the gross-error cycles (A)** button applies suggestion A for one participant at a time.
+`results/cycles_suggested.csv` holds the table above.
+The trial-level analysis below is kept for reference.
 
 ## Raw data check (`study3_UOB/Raw Text UOB/`)
 

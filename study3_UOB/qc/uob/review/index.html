@@ -144,6 +144,20 @@ svg.viz path.hit { fill: none; stroke: transparent; stroke-width: 8; cursor: poi
 .msg { font-size: 0.78rem; color: var(--ink-2); }
 textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); padding: 8px; }
 @media (prefers-reduced-motion: reduce) { svg.viz path.cyc { transition: none; } }
+/* cycle chips */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { position: relative; min-width: 28px; height: 26px; padding: 0 7px; border-radius: 5px; border: 1.5px solid var(--cc); background: var(--panel); color: var(--ink); font-family: var(--f-data); font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.chip:hover { background: var(--accent-soft); }
+.chip[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.chip.dup { border-style: dotted; color: var(--ink-3); cursor: default; background: none; }
+.chip .t { position: absolute; top: -6px; right: -6px; min-width: 14px; height: 14px; border-radius: 7px; font-size: 0.6rem; line-height: 14px; color: var(--panel); text-decoration: none; display: inline-block; }
+.chip .t.A { background: var(--tA); } .chip .t.B { background: var(--tB); } .chip .t.C { background: var(--tC); }
+.chip.hlc { box-shadow: 0 0 0 2px var(--accent); }
+.sidelab { font-size: 0.7rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0.06em; margin-bottom: 3px; }
+.bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-2); }
+.toast { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); background: var(--ink); color: var(--panel); padding: 8px 10px 8px 14px; border-radius: 8px; font-size: 0.82rem; display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 32px); }
+.toast button { background: none; border: 1px solid var(--panel); color: var(--panel); border-radius: 5px; padding: 3px 10px; font: inherit; cursor: pointer; }
+.exlist .note { margin-top: 0; }
 </style>
 
 <div class="wrap">
@@ -171,18 +185,18 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
 
       <section class="panel" id="plotPanel">
         <div class="controls">
-          <label><input type="checkbox" id="optEx" checked> Show excluded trials (grey dashed)</label>
+          <label><input type="checkbox" id="optEx" checked> Show excluded cycles (grey dashed)</label>
           <label><input type="checkbox" id="optBand" checked> UOB group mean ± 1 SD</label>
           <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1.8"></line></svg>Mean of kept cycles</span>
           <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="2.4"></line></svg>Thick = QC-flagged cycle</span>
           <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"></line></svg>Duplicate cycle (not counted)</span>
-          <span>Hover a curve to identify its trial; click to pin it.</span>
+          <span>Hover a curve to identify the cycle; click it to exclude or include it.</span>
         </div>
         <div class="cards" id="cards"></div>
       </section>
 
       <section class="panel">
-        <h2><span>Excluded trials · all participants</span><span id="exCount"></span></h2>
+        <h2><span>Excluded cycles · all participants</span><span id="exCount"></span></h2>
         <div class="exactions">
           <button class="btn primary" id="copyCsv" type="button">Copy as CSV</button>
           <button class="btn" id="saveCsv" type="button" hidden>Save CSV file</button>
@@ -194,43 +208,43 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
   </div>
 </div>
 <div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" hidden><span id="toastText"></span><button type="button" id="toastUndo">Undo</button></div>
 
 <script>
 (() => {
   const SERIES = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6'];
   const TIER_TEXT = { A: 'Gross error', B: 'Major outlier', C: 'Minor outlier' };
-  const state = { index: null, subj: null, data: {}, excl: new Map(), pinned: null, db: null, user: null,
+  const state = { index: null, subj: null, data: {}, excl: new Map(), db: null, user: null,
                   canWrite: true, me: null, live: false };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const docId = (subj, label) => (subj + '_' + label.replace('/', '_')).replace(/[^A-Za-z0-9_.\-]/g, '-');
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const recall = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const color = (k) => `var(${SERIES[k % SERIES.length]})`;
 
-  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  // cycle id: participant_side_trial_position (position of the cycle within its trial in the export)
+  const cid = (d, side, x) => `${d.subject}_${side}_${d.trials[x.k].label.replace('/', '-')}_${x.o}`;
+  const isEx = (id) => state.excl.has(id);
 
-  // ---------- counts ----------
-  function isEx(subj, label) { return state.excl.has(docId(subj, label)); }
-  function kept(s) {
-    let L = 0, R = 0, n = 0;
-    for (const t of s.trials) { if (isEx(s.subject, t.label)) { n++; continue; } L += t.nL; R += t.nR; }
-    return { L, R, n };
+  function kept(entry) {
+    const L = entry.L.filter((id) => !isEx(id)).length, R = entry.R.filter((id) => !isEx(id)).length;
+    return { L, R, nL: entry.L.length, nR: entry.R.length, ex: entry.L.length - L + entry.R.length - R };
   }
 
+  // ---------- participant rail ----------
   function renderRail() {
     const min = state.index.min_cycles;
-    const maxN = Math.max(...state.index.subjects.map((s) => Math.max(s.L, s.R)));
+    const maxN = Math.max(...state.index.subjects.map((s) => Math.max(s.L.length, s.R.length)));
     const ul = $('plist');
     ul.innerHTML = '';
     let low = 0;
     for (const s of state.index.subjects) {
-      const k = kept(s);
-      const isLow = k.L < min || k.R < min;
+      const k = kept(s), isLow = k.L < min || k.R < min;
       if (isLow) low++;
-      const li = document.createElement('li');
-      const b = document.createElement('button');
+      const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-current', String(s.subject === state.subj));
-      b.title = `${s.subject}: ${k.L} left / ${k.R} right cycles kept` + (k.n ? `, ${k.n} trial(s) excluded` : '');
+      b.title = `${s.subject}: ${k.L} left / ${k.R} right cycles kept` + (k.ex ? `, ${k.ex} excluded` : '');
       const pct = (v) => (100 * v / maxN).toFixed(1) + '%';
       b.innerHTML = `<span class="pid">${esc(s.subject)}</span>
         <span class="bars"><span class="mini L"><i style="width:${pct(k.L)}"></i><b style="left:${pct(min)}"></b></span>
@@ -244,83 +258,90 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
   }
 
   // ---------- participant panel ----------
-  function color(k) { return `var(${SERIES[k % SERIES.length]})`; }
+  function cycleTitle(d, side, x) {
+    const t = d.trials[x.k];
+    let s = `${side === 'L' ? 'Left' : 'Right'} cycle ${x.o} of trial ${t.folder} (V3D label G${x.g})`;
+    if (x.dup) s += '\nExact copy of another cycle: not counted';
+    for (const w of x.why) s += `\n${w.tier}: ${w.text}`;
+    if (!x.dup) s += isEx(cid(d, side, x)) ? '\nExcluded. Click to include.' : '\nClick to exclude.';
+    return s;
+  }
 
   function renderSubject() {
     const d = state.data[state.subj];
-    const s = state.index.subjects.find((x) => x.subject === state.subj);
+    const entry = state.index.subjects.find((x) => x.subject === state.subj);
     const panel = $('subjPanel');
     if (!d) { panel.innerHTML = '<div class="empty">Loading ' + esc(state.subj) + '…</div>'; return; }
-    const k = kept(s), min = state.index.min_cycles;
-    const kp = (side, v, tot) => `<span class="kpi${v < min ? ' low' : ''}">${side} <strong>${v}</strong> of ${tot} cycles${v < min ? ' · below ' + min : ''}</span>`;
+    const k = kept(entry), min = state.index.min_cycles;
+    const kp = (side, v, tot) => `<span class="kpi${v < min ? ' low' : ''}">${side} <strong>${v}</strong> of ${tot} cycles kept${v < min ? ' · below ' + min : ''}</span>`;
+    const suggA = entry.sugg.A.filter((id) => !isEx(id));
     let html = `<div class="phead"><span class="name">${esc(d.subject)}</span>
-      <span class="kpis">${kp('Left', k.L, s.L)}${kp('Right', k.R, s.R)}
-      <span class="kpi" style="background:var(--accent-soft);color:var(--accent)">${d.trials.length - k.n} of ${d.trials.length} trials kept</span></span></div>`;
+      <span class="kpis">${kp('Left', k.L, k.nL)}${kp('Right', k.R, k.nR)}</span></div>`;
     if (d.notes && d.notes.length) html += `<div class="notes">${d.notes.map(esc).join(' · ')}</div>`;
+    html += `<div class="bulk">
+      <button class="btn" type="button" id="applyA" ${suggA.length && state.canWrite ? '' : 'disabled'}>Exclude the ${suggA.length} gross-error cycle${suggA.length === 1 ? '' : 's'} (A)</button>
+      <span>Cycles flagged in the QC carry a corner letter: <b style="color:var(--tA)">A</b> gross error, <b style="color:var(--tB)">B</b> major, <b style="color:var(--tC)">C</b> minor. Right cycles carry their pelvis cycle with them.</span></div>`;
     html += `<div class="tscroll"><table class="trials"><thead><tr>
-      <th>Trial</th><th>Cycles L · R · pelvis</th><th>QC suggestion</th><th>Decision</th></tr></thead><tbody>`;
-    d.trials.forEach((t, i) => {
-      const id = docId(d.subject, t.label);
-      const ex = state.excl.get(id);
+      <th>Trial</th><th>Left cycles</th><th>Right cycles</th><th>QC</th><th>Whole trial</th></tr></thead><tbody>`;
+    d.trials.forEach((t, ti) => {
       const tags = (t.file !== 'pose_filt_0' ? `<span class="tag" title="Theia person file other than pose_filt_0">${esc(t.file)}</span>` : '') +
-        (t.nP === 0 ? '<span class="tag" title="This trial is missing from the pelvis export">no pelvis</span>' : '') +
-        (t.dupL + t.dupR ? `<span class="tag" title="Exact copies of another cycle in this trial; not counted">${t.dupL + t.dupR} duplicate</span>` : '');
-      const reasons = t.reasons.length
-        ? `<span class="tier ${t.tier}"><span class="k">${t.tier}</span>${TIER_TEXT[t.tier]}</span>
-           <details><summary>${t.reasons.length} flag${t.reasons.length > 1 ? 's' : ''}</summary><ul class="reasons">${
-             t.reasons.map((r) => `<li><b>${r.tier}</b> ${esc(r.text)}</li>`).join('')}</ul></details>`
-        : '<span class="msg">No flags</span>';
-      html += `<tr data-k="${i}" class="${ex ? 'excl' : ''}${state.pinned === i ? ' hl' : ''}">
-        <td><span class="tnum"><span class="sw" style="background:${color(i)}"></span>${i + 1}
-          <span class="tname">${esc(t.folder)}</span></span>${tags}</td>
-        <td class="num">${t.nL} · ${t.nR} · ${t.nP}</td>
-        <td>${reasons}</td>
-        <td class="act"><button type="button" class="toggle" data-ex="${i}" aria-pressed="${!!ex}" ${state.canWrite ? '' : 'disabled'}>
-            ${ex ? 'Excluded' : 'Exclude trial'}</button>
-          ${ex ? `<input class="note" id="note-${esc(id)}" data-note="${i}" placeholder="Reason (optional)" ${state.canWrite ? '' : 'disabled'}>
-            <div class="who" data-who="${i}"></div>` : ''}</td></tr>`;
+        (d.vars.PEX.P.r.some((r) => d.cycles.R[r].k === ti) ? '' : '<span class="tag" title="This trial is missing from the pelvis export">no pelvis</span>');
+      const chips = (side) => '<div class="chips">' + d.cycles[side].map((x, i) => {
+        if (x.k !== ti) return '';
+        const id = cid(d, side, x), ex = isEx(id);
+        return `<button type="button" class="chip${x.dup ? ' dup' : ''}" style="--cc:${color(ti)}" data-side="${side}" data-i="${i}"
+          aria-pressed="${ex}" ${x.dup || !state.canWrite ? 'disabled' : ''} title="${esc(cycleTitle(d, side, x))}">${x.o}${x.dup ? '=' : ''}${x.tier ? `<span class="t ${x.tier}">${x.tier}</span>` : ''}</button>`;
+      }).join('') + '</div>';
+      const all = ['L', 'R'].flatMap((side) => d.cycles[side].map((x, i) => [side, x, i]).filter(([, x]) => x.k === ti && !x.dup));
+      const nEx = all.filter(([side, x]) => isEx(cid(d, side, x))).length;
+      const worst = all.map(([, x]) => x.tier).filter(Boolean).sort()[0];
+      const nFlag = all.filter(([, x]) => x.tier).length;
+      html += `<tr data-k="${ti}">
+        <td><span class="tnum"><span class="sw" style="background:${color(ti)}"></span>${ti + 1} <span class="tname">${esc(t.folder)}</span></span>${tags}</td>
+        <td>${chips('L')}</td><td>${chips('R')}</td>
+        <td>${worst ? `<span class="tier ${worst}"><span class="k">${worst}</span>${nFlag} cycle${nFlag > 1 ? 's' : ''}</span>` : '<span class="msg">No flags</span>'}</td>
+        <td class="act"><button type="button" class="toggle" data-trial="${ti}" aria-pressed="${nEx === all.length}" ${state.canWrite ? '' : 'disabled'}>
+          ${nEx === all.length ? 'Include all' : nEx ? `Exclude rest (${all.length - nEx})` : 'Exclude all'}</button></td></tr>`;
     });
     html += '</tbody></table></div>';
     panel.innerHTML = html;
-    // fill notes and who via textContent / value
-    d.trials.forEach((t, i) => {
-      const ex = state.excl.get(docId(d.subject, t.label));
-      if (!ex) return;
-      const inp = panel.querySelector(`[data-note="${i}"]`);
-      if (inp) inp.value = ex.note || '';
-      const who = panel.querySelector(`[data-who="${i}"]`);
-      if (who) whoText(who, ex);
+    panel.querySelectorAll('.chip:not(.dup)').forEach((b) => {
+      b.addEventListener('click', () => toggleCycles([[b.dataset.side, +b.dataset.i]]));
+      b.addEventListener('mouseenter', () => highlight(b.dataset.side, +b.dataset.i));
+      b.addEventListener('mouseleave', () => highlight(null));
+      b.addEventListener('focus', () => highlight(b.dataset.side, +b.dataset.i));
+      b.addEventListener('blur', () => highlight(null));
     });
-    panel.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => toggleTrial(+b.dataset.ex)));
-    panel.querySelectorAll('[data-note]').forEach((inp) => inp.addEventListener('change', () => saveNote(+inp.dataset.note, inp.value)));
-    panel.querySelectorAll('tr[data-k]').forEach((tr) => {
-      tr.addEventListener('mouseenter', () => highlight(+tr.dataset.k));
-      tr.addEventListener('mouseleave', () => highlight(state.pinned));
+    panel.querySelectorAll('[data-trial]').forEach((b) => b.addEventListener('click', () => {
+      const ti = +b.dataset.trial;
+      const all = ['L', 'R'].flatMap((side) => d.cycles[side].map((x, i) => [side, x, i]).filter(([, x]) => x.k === ti && !x.dup));
+      const allEx = all.every(([side, x]) => isEx(cid(d, side, x)));
+      setCycles(all.filter(([side, x]) => isEx(cid(d, side, x)) === allEx).map(([side, , i]) => [side, i]), !allEx,
+        `${allEx ? 'Included' : 'Excluded'} trial ${d.trials[ti].folder}`);
+    }));
+    const a = $('applyA');
+    if (a) a.addEventListener('click', () => {
+      const pairs = [];
+      for (const side of ['L', 'R']) d.cycles[side].forEach((x, i) => { if (x.tier === 'A' && !x.dup && !isEx(cid(d, side, x))) pairs.push([side, i]); });
+      setCycles(pairs, true, `Excluded ${pairs.length} gross-error cycle${pairs.length === 1 ? '' : 's'}`);
     });
-  }
-
-  async function whoText(el, ex) {
-    let name = '';
-    if (state.user && ex.by) {
-      try { const ps = await state.user.profiles([ex.by]); name = ps[ex.by].name; } catch (e) {}
-    }
-    const when = ex.at ? new Date(ex.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
-    el.textContent = 'Excluded' + (name ? ' by ' + name : '') + (when ? ' · ' + when : '');
   }
 
   // ---------- plots ----------
   const W = 300, H = 168, M = { l: 30, r: 6, t: 8, b: 18 };
   function niceTicks(lo, hi, n) {
-    const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
     const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
     const out = [];
     for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
     return out;
   }
-  function plotSVG(series, band, subj, trials, sideLabel) {
-    // series: {c, t, n, d, f}
+  // map a series column to its cycle: [side, index into d.cycles[side]]
+  const owner = (ser, side, i) => (side === 'P' ? ['R', ser.r[i]] : [side, i]);
+
+  function plotSVG(d, ser, side, band, label) {
     let lo = Infinity, hi = -Infinity;
-    series.c.forEach((cyc, i) => { for (const v of cyc) { if (v < lo) lo = v; if (v > hi) hi = v; } });
+    for (const cyc of ser.c) for (const v of cyc) { if (v < lo) lo = v; if (v > hi) hi = v; }
     if (band) band.m.forEach((m, i) => { lo = Math.min(lo, m - band.s[i]); hi = Math.max(hi, m + band.s[i]); });
     if (hi - lo < 4) { const c = (hi + lo) / 2; lo = c - 2; hi = c + 2; }
     const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
@@ -341,61 +362,59 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
     }
     let cyc = '', hit = '';
     const keptIdx = [];
-    series.c.forEach((arr, i) => {
-      const k = series.t[i], ex = isEx(subj, trials[k].label);
-      if (!ex && !series.d[i]) keptIdx.push(i);
-      const cls = `cyc t${k}${series.f[i] ? ' flag' : ''}${series.d[i] ? ' dup' : ''}${ex ? ' ex' : ''}`;
-      const d = pathOf(arr);
-      cyc += `<path class="${cls}" d="${d}" style="stroke:${color(k)}"></path>`;
-      hit += `<path class="hit${ex ? ' ex' : ''}" d="${d}" data-k="${k}" data-i="${i}" data-side="${sideLabel}"></path>`;
+    ser.c.forEach((arr, i) => {
+      const [os, oi] = owner(ser, side, i), cx = d.cycles[os][oi];
+      const ex = isEx(cid(d, os, cx));
+      if (!ex && !cx.dup) keptIdx.push(i);
+      const cls = `cyc t${cx.k} cy-${os}-${oi}${ser.f[i] ? ' flag' : ''}${cx.dup ? ' dup' : ''}${ex ? ' ex' : ''}`;
+      const p = pathOf(arr);
+      cyc += `<path class="${cls}" d="${p}" style="stroke:${color(cx.k)}"></path>`;
+      hit += `<path class="hit${ex ? ' ex' : ''}" d="${p}" data-os="${os}" data-oi="${oi}" data-flag="${ser.f[i]}"></path>`;
     });
     let mean = '';
     if (keptIdx.length) {
-      const m = series.c[0].map((_, j) => keptIdx.reduce((a, i) => a + series.c[i][j], 0) / keptIdx.length);
+      const m = ser.c[0].map((_, j) => keptIdx.reduce((a, i) => a + ser.c[i][j], 0) / keptIdx.length);
       mean = `<path class="mean" d="${pathOf(m)}"></path>`;
     }
-    return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sideLabel)} cycles">${g}<g class="cycs">${cyc}</g>${mean}<g>${hit}</g></svg>`;
+    return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}<g>${cyc}</g>${mean}<g>${hit}</g></svg>`;
   }
 
   function renderPlots() {
-    const d = state.data[state.subj];
-    const box = $('cards');
+    const d = state.data[state.subj], box = $('cards');
     if (!d) { box.innerHTML = ''; return; }
     let html = '';
     for (const v of state.index.variables) {
       const sv = d.vars[v.code];
-      const sides = v.pelvis ? [['P', 'Pelvis']] : [['L', 'Left'], ['R', 'Right']];
-      html += `<div class="card"><h3>${esc(v.title)}${v.flat ? '<small>constrained in this model, flat for most participants</small>' : ''}</h3>
+      const sides = v.pelvis ? [['P', 'Pelvis (right-side cycles)']] : [['L', 'Left'], ['R', 'Right']];
+      html += `<div class="card" data-title="${esc(v.title)}"><h3>${esc(v.title)}${v.flat ? '<small>constrained in this model, flat for most participants</small>' : ''}</h3>
         <div class="pair${v.pelvis ? ' one' : ''}">`;
       for (const [s, lab] of sides) {
         const file = v.pelvis ? v.code + 'V' : s + v.code + 'V';
-        html += `<div class="plot"><div class="side">${lab.toUpperCase()}</div>${plotSVG(sv[s], state.index.group[file], d.subject, d.trials, lab + ' ' + v.title)}</div>`;
+        html += `<div class="plot"><div class="side">${esc(lab.toUpperCase())}</div>${plotSVG(d, sv[s], s, state.index.group[file], lab + ' ' + v.title)}</div>`;
       }
       html += '</div></div>';
     }
     box.innerHTML = html;
     box.querySelectorAll('path.hit').forEach((p) => {
-      p.addEventListener('pointerenter', (e) => { highlight(+p.dataset.k); showTip(e, p); });
-      p.addEventListener('pointermove', (e) => moveTip(e));
-      p.addEventListener('pointerleave', () => { $('tip').hidden = true; highlight(state.pinned); });
-      p.addEventListener('click', () => { state.pinned = state.pinned === +p.dataset.k ? null : +p.dataset.k; highlight(state.pinned); markRows(); });
+      p.addEventListener('pointerenter', (e) => { highlight(p.dataset.os, +p.dataset.oi); showTip(e, p); });
+      p.addEventListener('pointermove', moveTip);
+      p.addEventListener('pointerleave', () => { $('tip').hidden = true; highlight(null); });
+      p.addEventListener('click', () => {
+        const x = state.data[state.subj].cycles[p.dataset.os][+p.dataset.oi];
+        if (x.dup || !state.canWrite) return;
+        toggleCycles([[p.dataset.os, +p.dataset.oi]]);
+      });
     });
-    highlight(state.pinned);
   }
 
   function showTip(e, p) {
-    const d = state.data[state.subj];
-    const k = +p.dataset.k, i = +p.dataset.i, t = d.trials[k];
-    const card = p.closest('.card'), title = card.querySelector('h3').firstChild.textContent;
-    const side = p.closest('.plot').querySelector('.side').textContent;
-    const vcode = state.index.variables.find((v) => v.title === title).code;
-    const s = side === 'PELVIS' ? 'P' : side[0];
-    const ser = d.vars[vcode][s];
+    const d = state.data[state.subj], os = p.dataset.os, x = d.cycles[os][+p.dataset.oi];
+    const title = p.closest('.card').dataset.title;
     const tip = $('tip');
-    tip.innerHTML = `<b>Trial ${k + 1} · ${esc(t.folder)}</b><br>${esc(side.charAt(0) + side.slice(1).toLowerCase())} cycle ${ser.n[i]} of this trial` +
-      (ser.d[i] ? '<br>Duplicate of another cycle' : '') +
-      (ser.f[i] ? `<br>QC flag ${ser.f[i]} in ${esc(title)}` : '') +
-      (isEx(d.subject, t.label) ? '<br>Excluded' : '');
+    tip.innerHTML = `<b>${os === 'L' ? 'Left' : 'Right'} cycle ${x.o} · trial ${esc(d.trials[x.k].folder)}</b> (G${x.g})` +
+      (p.dataset.flag ? `<br>QC ${esc(p.dataset.flag)} in ${esc(title)}` : '') +
+      (x.dup ? '<br>Exact copy of another cycle, not counted' :
+        isEx(cid(d, os, x)) ? '<br>Excluded · click to include' : '<br>Click to exclude this cycle');
     tip.hidden = false;
     moveTip(e);
   }
@@ -408,73 +427,102 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
   }
 
   let hlStyle = null;
-  function highlight(k) {
+  function highlight(side, i) {
     if (!hlStyle) { hlStyle = document.createElement('style'); document.head.appendChild(hlStyle); }
-    hlStyle.textContent = (k === null || k === undefined) ? '' :
-      `#cards path.cyc{opacity:.12} #cards path.cyc.t${k}{opacity:1;stroke-width:2.2} #cards path.cyc.t${k}.ex{opacity:.8}`;
-    document.querySelectorAll('table.trials tr[data-k]').forEach((tr) => tr.classList.toggle('hl', +tr.dataset.k === k));
+    hlStyle.textContent = side == null ? '' :
+      `#cards path.cyc{opacity:.12} #cards path.cyc.cy-${side}-${i}{opacity:1;stroke-width:2.6}`;
+    document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('hlc', side != null && c.dataset.side === side && +c.dataset.i === i));
   }
-  function markRows() { highlight(state.pinned); }
 
   // ---------- exclusion list ----------
+  function sortedEx() {
+    return [...state.excl.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+  }
   function renderExList() {
-    const rows = [...state.excl.values()].sort((a, b) => (a.subject + a.trial).localeCompare(b.subject + b.trial));
-    $('exCount').textContent = rows.length ? `${rows.length} trial${rows.length > 1 ? 's' : ''}` : '';
+    const rows = sortedEx();
+    $('exCount').textContent = rows.length ? `${rows.length} cycle${rows.length > 1 ? 's' : ''}` : '';
     const box = $('exlist');
     if (!rows.length) {
-      box.innerHTML = '<p class="msg">No trials excluded yet. Use “Exclude trial” in the table above; the list is shared with everyone who opens this page.</p>';
+      box.innerHTML = '<p class="msg">No cycles excluded yet. Click a cycle chip or a curve above. The list is shared with everyone who opens this page.</p>';
       return;
     }
-    const lookup = (s, label) => {
-      const sub = state.index.subjects.find((x) => x.subject === s);
-      const t = sub && sub.trials.find((x) => x.label === label);
-      return t || { nL: '', nR: '' };
-    };
-    let html = '<div class="tscroll"><table><thead><tr><th>Participant</th><th>Trial</th><th>L · R cycles</th><th>Reason</th><th></th></tr></thead><tbody>';
-    rows.forEach((r, i) => {
-      const t = lookup(r.subject, r.trial);
-      html += `<tr><td class="num">${esc(r.subject)}</td><td class="num">${esc(r.trial)}</td><td class="num">${t.nL} · ${t.nR}</td>
-        <td data-r="${i}"></td><td><button class="btn" type="button" data-go="${esc(r.subject)}">Review</button></td></tr>`;
+    let html = '<div class="tscroll"><table><thead><tr><th>Participant</th><th>Side</th><th>Trial</th><th>Cycle</th><th>Reason</th><th></th></tr></thead><tbody>';
+    rows.forEach(([id, r], n) => {
+      html += `<tr><td class="num">${esc(r.subject)}</td><td>${r.side === 'L' ? 'Left' : 'Right'}</td>
+        <td class="num">${esc(String(r.trial).split('/')[0])}</td><td class="num">${esc(r.pos)} <span class="msg">(G${esc(r.v3d)}, column ${esc(r.col)})</span></td>
+        <td><input class="note" id="note-${n}" data-id="${esc(id)}" placeholder="Reason (optional)" ${state.canWrite ? '' : 'disabled'}></td>
+        <td style="white-space:nowrap"><button class="btn" type="button" data-go="${esc(r.subject)}">Review</button>
+          <button class="btn" type="button" data-inc="${esc(id)}" ${state.canWrite ? '' : 'disabled'}>Include</button></td></tr>`;
     });
     box.innerHTML = html + '</tbody></table></div>';
-    rows.forEach((r, i) => { box.querySelector(`[data-r="${i}"]`).textContent = r.note || ''; });
+    rows.forEach(([id, r], n) => { const inp = box.querySelector('#note-' + n); inp.value = r.note || ''; });
+    box.querySelectorAll('.note').forEach((inp) => inp.addEventListener('change', () => saveNote(inp.dataset.id, inp.value)));
     box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { select(b.dataset.go); scrollTo({ top: 0, behavior: 'smooth' }); }));
+    box.querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => removeIds([b.dataset.inc])));
   }
   function csvText() {
     const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const lines = ['subject,trial,folder,L_cycles,R_cycles,reason,excluded_at'];
-    [...state.excl.values()].sort((a, b) => (a.subject + a.trial).localeCompare(b.subject + b.trial)).forEach((r) => {
-      const sub = state.index.subjects.find((x) => x.subject === r.subject);
-      const t = (sub && sub.trials.find((x) => x.label === r.trial)) || {};
-      lines.push([r.subject, r.trial, r.trial.split('/')[0], t.nL ?? '', t.nR ?? '', r.note || '', r.at || ''].map(q).join(','));
-    });
+    const lines = ['subject,side,trial,folder,cycle_in_trial,v3d_label,column_in_export,reason,excluded_at'];
+    for (const [, r] of sortedEx()) {
+      lines.push([r.subject, r.side, r.trial, String(r.trial).split('/')[0], r.pos, 'G' + r.v3d, r.col, r.note || '', r.at || ''].map(q).join(','));
+    }
     return lines.join('\n') + '\n';
   }
 
   // ---------- writes ----------
   function setSave(s, text) { $('saveState').dataset.s = s; $('saveText').textContent = text; }
-  async function toggleTrial(i) {
-    const d = state.data[state.subj], t = d.trials[i], id = docId(d.subject, t.label);
-    const was = state.excl.get(id);
-    // optimistic
-    if (was) state.excl.delete(id);
-    else state.excl.set(id, { subject: d.subject, trial: t.label, note: '', by: state.me, at: new Date().toISOString() });
+  let toastTimer = null, undoFn = null;
+  function toast(text, undo) {
+    $('toastText').textContent = text;
+    undoFn = undo;
+    $('toastUndo').hidden = !undo;
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, 6000);
+  }
+  $('toastUndo').addEventListener('click', () => { $('toast').hidden = true; if (undoFn) { const f = undoFn; undoFn = null; f(); } });
+
+  function docFor(d, side, i) {
+    const x = d.cycles[side][i];
+    return [cid(d, side, x), { subject: d.subject, side, trial: d.trials[x.k].label, pos: x.o, v3d: x.g, col: i + 1,
+      note: '', by: state.me, at: new Date().toISOString() }];
+  }
+  function toggleCycles(pairs) {
+    const d = state.data[state.subj];
+    const [side, i] = pairs[0];
+    const ex = isEx(cid(d, side, d.cycles[side][i]));
+    const x = d.cycles[side][i];
+    setCycles(pairs, !ex, `${ex ? 'Included' : 'Excluded'} ${side === 'L' ? 'left' : 'right'} cycle ${x.o} of trial ${d.trials[x.k].folder}`);
+  }
+  async function setCycles(pairs, exclude, message) {
+    const d = state.data[state.subj];
+    if (!pairs.length) return;
+    const docs = pairs.map(([s, i]) => docFor(d, s, i));
+    const before = docs.map(([id]) => [id, state.excl.get(id)]);
+    docs.forEach(([id, body]) => { if (exclude) state.excl.set(id, body); else state.excl.delete(id); });
     refresh();
+    toast(message, () => setCycles(pairs, !exclude, exclude ? 'Excluded cycles included again' : 'Cycles excluded again'));
     if (!state.db) { setSave('off', 'Not saved: the shared list is unavailable in this view'); return; }
     try {
-      const ref = state.db.collection('exclusions').doc(id);
-      if (was) await ref.delete();
-      else await ref.set({ subject: d.subject, trial: t.label, note: '', by: state.me, at: new Date().toISOString() });
+      await Promise.all(docs.map(([id, body]) => exclude ? state.db.collection('exclusions').doc(id).set(body)
+                                                        : state.db.collection('exclusions').doc(id).delete()));
       setSave('live', 'Saved to the shared exclusion list');
     } catch (e) {
-      if (was) state.excl.set(id, was); else state.excl.delete(id);
-      refresh();
-      if (e && e.code === 'invalid_argument') { state.canWrite = false; refresh(); setSave('off', 'You can view this list but not change it'); }
+      before.forEach(([id, v]) => { if (v) state.excl.set(id, v); else state.excl.delete(id); });
+      if (e && e.code === 'invalid_argument') { state.canWrite = false; setSave('off', 'You can view this list but not change it'); }
       else setSave('off', 'Could not save that change. Try again.');
+      refresh();
     }
   }
-  async function saveNote(i, note) {
-    const d = state.data[state.subj], t = d.trials[i], id = docId(d.subject, t.label);
+  async function removeIds(ids) {
+    const before = ids.map((id) => [id, state.excl.get(id)]);
+    ids.forEach((id) => state.excl.delete(id));
+    refresh();
+    if (!state.db) return;
+    try { await Promise.all(ids.map((id) => state.db.collection('exclusions').doc(id).delete())); setSave('live', 'Saved to the shared exclusion list'); }
+    catch (e) { before.forEach(([id, v]) => v && state.excl.set(id, v)); refresh(); setSave('off', 'Could not save that change. Try again.'); }
+  }
+  async function saveNote(id, note) {
     const ex = state.excl.get(id);
     if (!ex || !state.db) return;
     ex.note = note.slice(0, 300);
@@ -484,19 +532,14 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
 
   function refresh() { renderRail(); renderSubject(); renderPlots(); renderExList(); }
 
-  // ---------- selection & loading ----------
+  // ---------- loading ----------
   async function select(subj) {
-    state.subj = subj; state.pinned = null;
+    state.subj = subj;
     store('uob-review-subj', subj);
     renderRail(); renderSubject(); renderPlots();
     if (!state.data[subj]) {
-      try {
-        const r = await fetch('data/' + subj + '.json');
-        state.data[subj] = await r.json();
-      } catch (e) {
-        $('subjPanel').innerHTML = '<div class="empty">Could not load ' + esc(subj) + '. Reload the page to try again.</div>';
-        return;
-      }
+      try { state.data[subj] = await (await fetch('data/' + subj + '.json')).json(); }
+      catch (e) { $('subjPanel').innerHTML = '<div class="empty">Could not load ' + esc(subj) + '. Reload the page to try again.</div>'; return; }
       if (state.subj === subj) { renderSubject(); renderPlots(); }
     }
   }
@@ -505,26 +548,21 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
   $('optBand').addEventListener('change', (e) => document.body.classList.toggle('hide-band', !e.target.checked));
   $('copyCsv').addEventListener('click', () => {
     const text = csvText();
-    const done = () => { $('exMsg').textContent = 'Copied ' + (text.split('\n').length - 2) + ' rows'; };
     const fallback = () => {
       let ta = document.querySelector('textarea.csv');
       if (!ta) { ta = document.createElement('textarea'); ta.className = 'csv'; ta.readOnly = true; $('exlist').prepend(ta); }
       ta.value = text; ta.focus(); ta.select();
-      $('exMsg').textContent = 'Select-all is ready: press Ctrl/Cmd+C to copy';
+      $('exMsg').textContent = 'Text selected: press Ctrl/Cmd+C to copy';
     };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    try { navigator.clipboard.writeText(text).then(() => { $('exMsg').textContent = 'Copied ' + (text.split('\n').length - 2) + ' rows'; }, fallback); }
+    catch (e) { fallback(); }
   });
 
   async function boot() {
-    try {
-      state.index = await (await fetch('data/index.json')).json();
-    } catch (e) {
-      $('subjPanel').innerHTML = '<div class="empty">The participant data could not be loaded. Reload the page to try again.</div>';
-      return;
-    }
+    try { state.index = await (await fetch('data/index.json')).json(); }
+    catch (e) { $('subjPanel').innerHTML = '<div class="empty">The participant data could not be loaded. Reload the page to try again.</div>'; return; }
     const first = recall('uob-review-subj');
-    const start = state.index.subjects.some((s) => s.subject === first) ? first : state.index.subjects[0].subject;
-    select(start);
+    select(state.index.subjects.some((s) => s.subject === first) ? first : state.index.subjects[0].subject);
     renderExList();
     connect();
   }
@@ -537,26 +575,27 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
     if (dl) {
       const b = $('saveCsv'); b.hidden = false;
       b.addEventListener('click', async () => {
-        try { await dl.save({ filename: 'uob_excluded_trials.csv', data: csvText() }); $('exMsg').textContent = 'Saved'; }
+        try { await dl.save({ filename: 'uob_excluded_cycles.csv', data: csvText() }); $('exMsg').textContent = 'Saved'; }
         catch (e) { $('exMsg').textContent = 'The file was not saved'; }
       });
     }
     if (user) {
       state.me = await user.id();
-      const cw = await user.can('data.write');
-      if (cw === false) state.canWrite = false;
+      if ((await user.can('data.write')) === false) state.canWrite = false;
     }
     if (!db) { setSave('off', 'Sign in to Claude to see and save the shared exclusion list'); return; }
     state.db = db;
     const timer = setTimeout(() => { if (!state.live) setSave('off', 'The shared list is not reachable yet. Changes may not save.'); }, 10000);
     db.collection('exclusions').onSnapshot((snap) => {
       const m = new Map();
-      snap.docs.forEach((d) => { const v = d.data(); if (v && v.subject && v.trial) m.set(d.id, { ...v }); });
+      snap.docs.forEach((doc) => { const v = doc.data(); if (v && v.subject && v.side) m.set(doc.id, { ...v }); });
       state.excl = m;
-      if (!snap.metadata.fromCache) { clearTimeout(timer); state.live = true;
-        setSave('live', state.canWrite ? 'Shared exclusion list · changes save automatically' : 'Shared exclusion list · view only'); }
+      if (!snap.metadata.fromCache) {
+        clearTimeout(timer); state.live = true;
+        setSave('live', state.canWrite ? 'Shared exclusion list · changes save automatically' : 'Shared exclusion list · view only');
+      }
       refresh();
-    }, (e) => { clearTimeout(timer); setSave('off', 'The shared list stopped updating. Reload to reconnect.'); });
+    }, () => { clearTimeout(timer); setSave('off', 'The shared list stopped updating. Reload to reconnect.'); });
   }
 
   boot();
