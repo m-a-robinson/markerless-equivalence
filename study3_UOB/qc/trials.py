@@ -114,3 +114,30 @@ def trial_map(cells, cond, subj, files):
     if p < len(seg['P']):
         notes.append(f'{sum(len(x) for x in seg["P"][p:])} pelvis strides not matched to a trial')
     return tmap, trials, seg, keep, notes
+
+
+def real_trial_map(raw, files):
+    """Same return shape as trial_map(), from the trial labels of the raw text export (rawtext.load_subject).
+    Trials are numbered in export order; exact duplicate cycles are left out of the trial lists."""
+    import numpy as _np
+    tmap = {s: {} for s in 'LRP'}
+    order = []
+    for f in [side_files(files, 'L')[0], side_files(files, 'R')[0], side_files(files, 'P')[0]]:
+        for t in raw[f].trial:
+            if t not in order:
+                order.append(t)
+    trials = [dict(trial=k + 1, label=lab, L=[], R=[], P=[]) for k, lab in enumerate(order)]
+    keep = {}
+    for s in 'LRP':
+        fl = side_files(files, s)
+        keep[s] = unique_strides([raw[f].strides for f in fl])
+        r = raw[fl[0]]
+        for f in fl[1:]:
+            assert raw[f].trial == r.trial and raw[f].cycle == r.cycle, (f, 'labels differ')
+        for t, lab in enumerate(r.trial):
+            k = order.index(lab) + 1
+            tmap[s][t] = k
+            if t in keep[s]:
+                trials[k - 1][s].append(t)
+    notes = [f'trial {tr["label"]} has no pelvis strides' for tr in trials if not tr['P']]
+    return tmap, trials, None, keep, notes

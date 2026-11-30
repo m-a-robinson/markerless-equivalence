@@ -1,0 +1,564 @@
+<title>UOB Trial Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: participant rail | trial table + joint cards (L and R plots side by side), stacking on phones.
+   Palette: lab-paper neutrals with a slight blue bias; trial identity uses the 6-slot categorical palette. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #14181f; --ink-2: #545c6b; --ink-3: #8a91a0;
+  --line: #e3e6eb; --line-2: #c9ced6; --accent: #1f5fbf; --accent-soft: #e6eefb;
+  --band: rgba(84,92,107,0.13); --mean: #14181f;
+  --ok: #0f7a2a; --ok-soft: #e3f4e7; --warn: #a15c00; --warn-soft: #fdf0dc; --bad: #b3261e; --bad-soft: #fbe5e3;
+  --tA: #b3261e; --tB: #a15c00; --tC: #6a7282;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --f-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1a1d23; --ink: #eceef2; --ink-2: #a9b0bd; --ink-3: #747c8a;
+  --line: #2a2f38; --line-2: #3a404b; --accent: #6aa5f5; --accent-soft: #1d2a3f;
+  --band: rgba(169,176,189,0.14); --mean: #eceef2;
+  --ok: #53c556; --ok-soft: #183320; --warn: #f0a640; --warn-soft: #3a2a12; --bad: #f2776c; --bad-soft: #3d1b19;
+  --tA: #f2776c; --tB: #f0a640; --tC: #a9b0bd;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1a1d23; --ink: #eceef2; --ink-2: #a9b0bd; --ink-3: #747c8a;
+  --line: #2a2f38; --line-2: #3a404b; --accent: #6aa5f5; --accent-soft: #1d2a3f;
+  --band: rgba(169,176,189,0.14); --mean: #eceef2;
+  --ok: #53c556; --ok-soft: #183320; --warn: #f0a640; --warn-soft: #3a2a12; --bad: #f2776c; --bad-soft: #3d1b19;
+  --tA: #f2776c; --tB: #f0a640; --tC: #a9b0bd;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.45; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 40px; max-width: 1500px; margin: 0 auto; }
+header.top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+h1 { font-family: var(--f-head); font-weight: 600; font-size: 1.55rem; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+.sub { color: var(--ink-2); font-size: 0.9rem; }
+.save-state { font-size: 0.8rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.save-state .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.save-state[data-s="live"] .dot { background: var(--ok); }
+.save-state[data-s="off"] .dot { background: var(--warn); }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* participant rail */
+.rail { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); }
+@media (max-width: 860px) { .rail { position: static; } }
+.rail h2, .panel h2 { font-family: var(--f-head); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.plist { list-style: none; margin: 0; padding: 4px; max-height: calc(100vh - 180px); overflow: auto; }
+@media (max-width: 860px) { .plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-height: 260px; } }
+.plist button { width: 100%; display: grid; grid-template-columns: 46px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; border-radius: 6px; cursor: pointer; }
+.plist button:hover { background: var(--accent-soft); }
+.plist button[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.plist .pid { font-family: var(--f-data); font-weight: 500; font-size: 0.85rem; }
+.plist .bars { display: grid; gap: 2px; }
+.mini { height: 5px; background: var(--line); border-radius: 3px; position: relative; overflow: hidden; }
+.mini i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.mini.L i { background: var(--s2); } .mini.R i { background: var(--s1); }
+.mini b { position: absolute; top: -1px; bottom: -1px; width: 1px; background: var(--ink); }
+.plist .cnt { font-family: var(--f-data); font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plist .cnt.low { color: var(--bad); font-weight: 500; }
+.rail .legend { padding: 8px 12px 10px; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-2); display: grid; gap: 3px; }
+
+/* main */
+main { display: grid; gap: 16px; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.phead { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.phead .name { font-family: var(--f-head); font-size: 1.35rem; font-weight: 600; }
+.kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+.kpi { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; background: var(--ok-soft); color: var(--ok); font-variant-numeric: tabular-nums; }
+.kpi strong { font-family: var(--f-data); font-size: 0.95rem; }
+.kpi.low { background: var(--bad-soft); color: var(--bad); }
+.notes { padding: 8px 14px; font-size: 0.8rem; color: var(--warn); background: var(--warn-soft); border-bottom: 1px solid var(--line); }
+.tscroll { overflow-x: auto; }
+table.trials { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.trials th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.trials td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.trials tr:last-child td { border-bottom: 0; }
+table.trials tr.hl td { background: var(--accent-soft); }
+table.trials tr.excl td:not(.act) { color: var(--ink-3); }
+table.trials tr.excl .tname { text-decoration: line-through; }
+.tnum { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-data); white-space: nowrap; }
+.sw { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+.tname { font-family: var(--f-data); }
+.tag { display: inline-block; font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--ink-2); margin-left: 4px; white-space: nowrap; }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tier { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.tier .k { width: 18px; height: 18px; border-radius: 4px; display: inline-grid; place-items: center; color: var(--panel); font-family: var(--f-data); font-size: 0.72rem; }
+.tier.A .k { background: var(--tA); } .tier.A { color: var(--tA); }
+.tier.B .k { background: var(--tB); } .tier.B { color: var(--tB); }
+.tier.C .k { background: var(--tC); } .tier.C { color: var(--tC); }
+.reasons { margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.76rem; color: var(--ink-2); display: grid; gap: 1px; max-width: 520px; }
+details summary { cursor: pointer; font-size: 0.76rem; color: var(--ink-2); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+.toggle:hover { border-color: var(--ink-2); }
+.toggle[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--panel); }
+.toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.note { width: 100%; min-width: 140px; font: inherit; font-size: 0.78rem; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); margin-top: 6px; }
+.who { font-size: 0.7rem; color: var(--ink-3); margin-top: 3px; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* plot controls + cards */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 14px; font-size: 0.82rem; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.key { display: inline-flex; gap: 6px; align-items: center; }
+.key svg { overflow: visible; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; padding: 12px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 4px; min-width: 0; }
+.card h3 { margin: 0 0 2px; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.card h3 small { font-weight: 400; color: var(--ink-3); font-size: 0.72rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pair.one { grid-template-columns: 1fr; }
+.plot { min-width: 0; }
+.plot .side { font-size: 0.7rem; color: var(--ink-2); font-weight: 600; letter-spacing: 0.06em; }
+svg.viz { width: 100%; height: auto; display: block; }
+svg.viz text { fill: var(--ink-3); font-family: var(--f-data); font-size: 9px; }
+svg.viz .grid { stroke: var(--line); stroke-width: 1; }
+svg.viz .axis { stroke: var(--line-2); stroke-width: 1; }
+svg.viz .band { fill: var(--band); }
+svg.viz .mean { fill: none; stroke: var(--mean); stroke-width: 1.8; }
+svg.viz path.cyc { fill: none; stroke-width: 1.2; stroke-linejoin: round; transition: opacity 120ms; }
+svg.viz path.cyc.flag { stroke-width: 2; }
+svg.viz path.cyc.dup { stroke-dasharray: 2 3; }
+svg.viz path.cyc.ex { stroke: var(--ink-3) !important; stroke-dasharray: 3 3; opacity: 0.45; }
+svg.viz path.hit { fill: none; stroke: transparent; stroke-width: 8; cursor: pointer; }
+.hide-ex svg.viz .ex { display: none; }
+.hide-band svg.viz .band { display: none; }
+.empty { padding: 30px 14px; color: var(--ink-2); }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 0.75rem; padding: 6px 8px; border-radius: 5px; max-width: 280px; line-height: 1.35; }
+.tip b { font-family: var(--f-data); font-weight: 500; }
+
+/* exclusion list */
+.exlist { padding: 6px 14px 14px; }
+.exlist table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.exlist th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.exlist td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.exactions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); align-items: center; }
+.btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.btn:hover { border-color: var(--ink-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.msg { font-size: 0.78rem; color: var(--ink-2); }
+textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size: 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); padding: 8px; }
+@media (prefers-reduced-motion: reduce) { svg.viz path.cyc { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>UOB Trial Review</h1>
+      <div class="sub">Study 3 · markerless · UOB condition · raw Visual3D export, every gait cycle by trial</div>
+    </div>
+    <span class="save-state" id="saveState" data-s="wait"><span class="dot"></span><span id="saveText">Connecting to the shared exclusion list…</span></span>
+  </header>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Participants">
+      <h2><span>Participants</span><span id="railSum"></span></h2>
+      <ul class="plist" id="plist"></ul>
+      <div class="legend">
+        <span>Bars: left / right cycles kept. The tick marks the 10-cycle minimum.</span>
+      </div>
+    </aside>
+
+    <main>
+      <section class="panel" id="subjPanel" aria-live="polite">
+        <div class="empty">Loading participants…</div>
+      </section>
+
+      <section class="panel" id="plotPanel">
+        <div class="controls">
+          <label><input type="checkbox" id="optEx" checked> Show excluded trials (grey dashed)</label>
+          <label><input type="checkbox" id="optBand" checked> UOB group mean ± 1 SD</label>
+          <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1.8"></line></svg>Mean of kept cycles</span>
+          <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="2.4"></line></svg>Thick = QC-flagged cycle</span>
+          <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"></line></svg>Duplicate cycle (not counted)</span>
+          <span>Hover a curve to identify its trial; click to pin it.</span>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span>Excluded trials · all participants</span><span id="exCount"></span></h2>
+        <div class="exactions">
+          <button class="btn primary" id="copyCsv" type="button">Copy as CSV</button>
+          <button class="btn" id="saveCsv" type="button" hidden>Save CSV file</button>
+          <span class="msg" id="exMsg"></span>
+        </div>
+        <div class="exlist" id="exlist"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(() => {
+  const SERIES = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6'];
+  const TIER_TEXT = { A: 'Gross error', B: 'Major outlier', C: 'Minor outlier' };
+  const state = { index: null, subj: null, data: {}, excl: new Map(), pinned: null, db: null, user: null,
+                  canWrite: true, me: null, live: false };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const docId = (subj, label) => (subj + '_' + label.replace('/', '_')).replace(/[^A-Za-z0-9_.\-]/g, '-');
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // ---------- counts ----------
+  function isEx(subj, label) { return state.excl.has(docId(subj, label)); }
+  function kept(s) {
+    let L = 0, R = 0, n = 0;
+    for (const t of s.trials) { if (isEx(s.subject, t.label)) { n++; continue; } L += t.nL; R += t.nR; }
+    return { L, R, n };
+  }
+
+  function renderRail() {
+    const min = state.index.min_cycles;
+    const maxN = Math.max(...state.index.subjects.map((s) => Math.max(s.L, s.R)));
+    const ul = $('plist');
+    ul.innerHTML = '';
+    let low = 0;
+    for (const s of state.index.subjects) {
+      const k = kept(s);
+      const isLow = k.L < min || k.R < min;
+      if (isLow) low++;
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-current', String(s.subject === state.subj));
+      b.title = `${s.subject}: ${k.L} left / ${k.R} right cycles kept` + (k.n ? `, ${k.n} trial(s) excluded` : '');
+      const pct = (v) => (100 * v / maxN).toFixed(1) + '%';
+      b.innerHTML = `<span class="pid">${esc(s.subject)}</span>
+        <span class="bars"><span class="mini L"><i style="width:${pct(k.L)}"></i><b style="left:${pct(min)}"></b></span>
+        <span class="mini R"><i style="width:${pct(k.R)}"></i><b style="left:${pct(min)}"></b></span></span>
+        <span class="cnt${isLow ? ' low' : ''}">${k.L}/${k.R}${isLow ? ' ⚠' : ''}</span>`;
+      b.addEventListener('click', () => select(s.subject));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    $('railSum').textContent = low ? `${low} below ${min}` : `all ≥ ${min}`;
+  }
+
+  // ---------- participant panel ----------
+  function color(k) { return `var(${SERIES[k % SERIES.length]})`; }
+
+  function renderSubject() {
+    const d = state.data[state.subj];
+    const s = state.index.subjects.find((x) => x.subject === state.subj);
+    const panel = $('subjPanel');
+    if (!d) { panel.innerHTML = '<div class="empty">Loading ' + esc(state.subj) + '…</div>'; return; }
+    const k = kept(s), min = state.index.min_cycles;
+    const kp = (side, v, tot) => `<span class="kpi${v < min ? ' low' : ''}">${side} <strong>${v}</strong> of ${tot} cycles${v < min ? ' · below ' + min : ''}</span>`;
+    let html = `<div class="phead"><span class="name">${esc(d.subject)}</span>
+      <span class="kpis">${kp('Left', k.L, s.L)}${kp('Right', k.R, s.R)}
+      <span class="kpi" style="background:var(--accent-soft);color:var(--accent)">${d.trials.length - k.n} of ${d.trials.length} trials kept</span></span></div>`;
+    if (d.notes && d.notes.length) html += `<div class="notes">${d.notes.map(esc).join(' · ')}</div>`;
+    html += `<div class="tscroll"><table class="trials"><thead><tr>
+      <th>Trial</th><th>Cycles L · R · pelvis</th><th>QC suggestion</th><th>Decision</th></tr></thead><tbody>`;
+    d.trials.forEach((t, i) => {
+      const id = docId(d.subject, t.label);
+      const ex = state.excl.get(id);
+      const tags = (t.file !== 'pose_filt_0' ? `<span class="tag" title="Theia person file other than pose_filt_0">${esc(t.file)}</span>` : '') +
+        (t.nP === 0 ? '<span class="tag" title="This trial is missing from the pelvis export">no pelvis</span>' : '') +
+        (t.dupL + t.dupR ? `<span class="tag" title="Exact copies of another cycle in this trial; not counted">${t.dupL + t.dupR} duplicate</span>` : '');
+      const reasons = t.reasons.length
+        ? `<span class="tier ${t.tier}"><span class="k">${t.tier}</span>${TIER_TEXT[t.tier]}</span>
+           <details><summary>${t.reasons.length} flag${t.reasons.length > 1 ? 's' : ''}</summary><ul class="reasons">${
+             t.reasons.map((r) => `<li><b>${r.tier}</b> ${esc(r.text)}</li>`).join('')}</ul></details>`
+        : '<span class="msg">No flags</span>';
+      html += `<tr data-k="${i}" class="${ex ? 'excl' : ''}${state.pinned === i ? ' hl' : ''}">
+        <td><span class="tnum"><span class="sw" style="background:${color(i)}"></span>${i + 1}
+          <span class="tname">${esc(t.folder)}</span></span>${tags}</td>
+        <td class="num">${t.nL} · ${t.nR} · ${t.nP}</td>
+        <td>${reasons}</td>
+        <td class="act"><button type="button" class="toggle" data-ex="${i}" aria-pressed="${!!ex}" ${state.canWrite ? '' : 'disabled'}>
+            ${ex ? 'Excluded' : 'Exclude trial'}</button>
+          ${ex ? `<input class="note" id="note-${esc(id)}" data-note="${i}" placeholder="Reason (optional)" ${state.canWrite ? '' : 'disabled'}>
+            <div class="who" data-who="${i}"></div>` : ''}</td></tr>`;
+    });
+    html += '</tbody></table></div>';
+    panel.innerHTML = html;
+    // fill notes and who via textContent / value
+    d.trials.forEach((t, i) => {
+      const ex = state.excl.get(docId(d.subject, t.label));
+      if (!ex) return;
+      const inp = panel.querySelector(`[data-note="${i}"]`);
+      if (inp) inp.value = ex.note || '';
+      const who = panel.querySelector(`[data-who="${i}"]`);
+      if (who) whoText(who, ex);
+    });
+    panel.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => toggleTrial(+b.dataset.ex)));
+    panel.querySelectorAll('[data-note]').forEach((inp) => inp.addEventListener('change', () => saveNote(+inp.dataset.note, inp.value)));
+    panel.querySelectorAll('tr[data-k]').forEach((tr) => {
+      tr.addEventListener('mouseenter', () => highlight(+tr.dataset.k));
+      tr.addEventListener('mouseleave', () => highlight(state.pinned));
+    });
+  }
+
+  async function whoText(el, ex) {
+    let name = '';
+    if (state.user && ex.by) {
+      try { const ps = await state.user.profiles([ex.by]); name = ps[ex.by].name; } catch (e) {}
+    }
+    const when = ex.at ? new Date(ex.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+    el.textContent = 'Excluded' + (name ? ' by ' + name : '') + (when ? ' · ' + when : '');
+  }
+
+  // ---------- plots ----------
+  const W = 300, H = 168, M = { l: 30, r: 6, t: 8, b: 18 };
+  function niceTicks(lo, hi, n) {
+    const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+    const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+    return out;
+  }
+  function plotSVG(series, band, subj, trials, sideLabel) {
+    // series: {c, t, n, d, f}
+    let lo = Infinity, hi = -Infinity;
+    series.c.forEach((cyc, i) => { for (const v of cyc) { if (v < lo) lo = v; if (v > hi) hi = v; } });
+    if (band) band.m.forEach((m, i) => { lo = Math.min(lo, m - band.s[i]); hi = Math.max(hi, m + band.s[i]); });
+    if (hi - lo < 4) { const c = (hi + lo) / 2; lo = c - 2; hi = c + 2; }
+    const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const x = (i) => M.l + (W - M.l - M.r) * i / 100;
+    const y = (v) => M.t + (H - M.t - M.b) * (hi - v) / (hi - lo);
+    const pathOf = (arr) => 'M' + arr.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('L');
+    let g = '';
+    for (const tv of niceTicks(lo, hi, 4)) {
+      g += `<line class="grid" x1="${M.l}" x2="${W - M.r}" y1="${y(tv).toFixed(1)}" y2="${y(tv).toFixed(1)}"></line>
+            <text x="${M.l - 4}" y="${(y(tv) + 3).toFixed(1)}" text-anchor="end">${tv}</text>`;
+    }
+    for (const xv of [0, 50, 100]) g += `<text x="${x(xv)}" y="${H - 4}" text-anchor="middle">${xv}</text>`;
+    g += `<line class="axis" x1="${M.l}" x2="${M.l}" y1="${M.t}" y2="${H - M.b}"></line>`;
+    if (band) {
+      const up = band.m.map((m, i) => x(i).toFixed(1) + ' ' + y(m + band.s[i]).toFixed(1));
+      const dn = band.m.map((m, i) => x(i).toFixed(1) + ' ' + y(m - band.s[i]).toFixed(1)).reverse();
+      g += `<path class="band" d="M${up.join('L')}L${dn.join('L')}Z"></path>`;
+    }
+    let cyc = '', hit = '';
+    const keptIdx = [];
+    series.c.forEach((arr, i) => {
+      const k = series.t[i], ex = isEx(subj, trials[k].label);
+      if (!ex && !series.d[i]) keptIdx.push(i);
+      const cls = `cyc t${k}${series.f[i] ? ' flag' : ''}${series.d[i] ? ' dup' : ''}${ex ? ' ex' : ''}`;
+      const d = pathOf(arr);
+      cyc += `<path class="${cls}" d="${d}" style="stroke:${color(k)}"></path>`;
+      hit += `<path class="hit${ex ? ' ex' : ''}" d="${d}" data-k="${k}" data-i="${i}" data-side="${sideLabel}"></path>`;
+    });
+    let mean = '';
+    if (keptIdx.length) {
+      const m = series.c[0].map((_, j) => keptIdx.reduce((a, i) => a + series.c[i][j], 0) / keptIdx.length);
+      mean = `<path class="mean" d="${pathOf(m)}"></path>`;
+    }
+    return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sideLabel)} cycles">${g}<g class="cycs">${cyc}</g>${mean}<g>${hit}</g></svg>`;
+  }
+
+  function renderPlots() {
+    const d = state.data[state.subj];
+    const box = $('cards');
+    if (!d) { box.innerHTML = ''; return; }
+    let html = '';
+    for (const v of state.index.variables) {
+      const sv = d.vars[v.code];
+      const sides = v.pelvis ? [['P', 'Pelvis']] : [['L', 'Left'], ['R', 'Right']];
+      html += `<div class="card"><h3>${esc(v.title)}${v.flat ? '<small>constrained in this model, flat for most participants</small>' : ''}</h3>
+        <div class="pair${v.pelvis ? ' one' : ''}">`;
+      for (const [s, lab] of sides) {
+        const file = v.pelvis ? v.code + 'V' : s + v.code + 'V';
+        html += `<div class="plot"><div class="side">${lab.toUpperCase()}</div>${plotSVG(sv[s], state.index.group[file], d.subject, d.trials, lab + ' ' + v.title)}</div>`;
+      }
+      html += '</div></div>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('path.hit').forEach((p) => {
+      p.addEventListener('pointerenter', (e) => { highlight(+p.dataset.k); showTip(e, p); });
+      p.addEventListener('pointermove', (e) => moveTip(e));
+      p.addEventListener('pointerleave', () => { $('tip').hidden = true; highlight(state.pinned); });
+      p.addEventListener('click', () => { state.pinned = state.pinned === +p.dataset.k ? null : +p.dataset.k; highlight(state.pinned); markRows(); });
+    });
+    highlight(state.pinned);
+  }
+
+  function showTip(e, p) {
+    const d = state.data[state.subj];
+    const k = +p.dataset.k, i = +p.dataset.i, t = d.trials[k];
+    const card = p.closest('.card'), title = card.querySelector('h3').firstChild.textContent;
+    const side = p.closest('.plot').querySelector('.side').textContent;
+    const vcode = state.index.variables.find((v) => v.title === title).code;
+    const s = side === 'PELVIS' ? 'P' : side[0];
+    const ser = d.vars[vcode][s];
+    const tip = $('tip');
+    tip.innerHTML = `<b>Trial ${k + 1} · ${esc(t.folder)}</b><br>${esc(side.charAt(0) + side.slice(1).toLowerCase())} cycle ${ser.n[i]} of this trial` +
+      (ser.d[i] ? '<br>Duplicate of another cycle' : '') +
+      (ser.f[i] ? `<br>QC flag ${ser.f[i]} in ${esc(title)}` : '') +
+      (isEx(d.subject, t.label) ? '<br>Excluded' : '');
+    tip.hidden = false;
+    moveTip(e);
+  }
+  function moveTip(e) {
+    const tip = $('tip'), pad = 14;
+    let lx = e.clientX + pad, ly = e.clientY + pad;
+    if (lx + tip.offsetWidth > innerWidth - 8) lx = e.clientX - tip.offsetWidth - pad;
+    if (ly + tip.offsetHeight > innerHeight - 8) ly = e.clientY - tip.offsetHeight - pad;
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  }
+
+  let hlStyle = null;
+  function highlight(k) {
+    if (!hlStyle) { hlStyle = document.createElement('style'); document.head.appendChild(hlStyle); }
+    hlStyle.textContent = (k === null || k === undefined) ? '' :
+      `#cards path.cyc{opacity:.12} #cards path.cyc.t${k}{opacity:1;stroke-width:2.2} #cards path.cyc.t${k}.ex{opacity:.8}`;
+    document.querySelectorAll('table.trials tr[data-k]').forEach((tr) => tr.classList.toggle('hl', +tr.dataset.k === k));
+  }
+  function markRows() { highlight(state.pinned); }
+
+  // ---------- exclusion list ----------
+  function renderExList() {
+    const rows = [...state.excl.values()].sort((a, b) => (a.subject + a.trial).localeCompare(b.subject + b.trial));
+    $('exCount').textContent = rows.length ? `${rows.length} trial${rows.length > 1 ? 's' : ''}` : '';
+    const box = $('exlist');
+    if (!rows.length) {
+      box.innerHTML = '<p class="msg">No trials excluded yet. Use “Exclude trial” in the table above; the list is shared with everyone who opens this page.</p>';
+      return;
+    }
+    const lookup = (s, label) => {
+      const sub = state.index.subjects.find((x) => x.subject === s);
+      const t = sub && sub.trials.find((x) => x.label === label);
+      return t || { nL: '', nR: '' };
+    };
+    let html = '<div class="tscroll"><table><thead><tr><th>Participant</th><th>Trial</th><th>L · R cycles</th><th>Reason</th><th></th></tr></thead><tbody>';
+    rows.forEach((r, i) => {
+      const t = lookup(r.subject, r.trial);
+      html += `<tr><td class="num">${esc(r.subject)}</td><td class="num">${esc(r.trial)}</td><td class="num">${t.nL} · ${t.nR}</td>
+        <td data-r="${i}"></td><td><button class="btn" type="button" data-go="${esc(r.subject)}">Review</button></td></tr>`;
+    });
+    box.innerHTML = html + '</tbody></table></div>';
+    rows.forEach((r, i) => { box.querySelector(`[data-r="${i}"]`).textContent = r.note || ''; });
+    box.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { select(b.dataset.go); scrollTo({ top: 0, behavior: 'smooth' }); }));
+  }
+  function csvText() {
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = ['subject,trial,folder,L_cycles,R_cycles,reason,excluded_at'];
+    [...state.excl.values()].sort((a, b) => (a.subject + a.trial).localeCompare(b.subject + b.trial)).forEach((r) => {
+      const sub = state.index.subjects.find((x) => x.subject === r.subject);
+      const t = (sub && sub.trials.find((x) => x.label === r.trial)) || {};
+      lines.push([r.subject, r.trial, r.trial.split('/')[0], t.nL ?? '', t.nR ?? '', r.note || '', r.at || ''].map(q).join(','));
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  // ---------- writes ----------
+  function setSave(s, text) { $('saveState').dataset.s = s; $('saveText').textContent = text; }
+  async function toggleTrial(i) {
+    const d = state.data[state.subj], t = d.trials[i], id = docId(d.subject, t.label);
+    const was = state.excl.get(id);
+    // optimistic
+    if (was) state.excl.delete(id);
+    else state.excl.set(id, { subject: d.subject, trial: t.label, note: '', by: state.me, at: new Date().toISOString() });
+    refresh();
+    if (!state.db) { setSave('off', 'Not saved: the shared list is unavailable in this view'); return; }
+    try {
+      const ref = state.db.collection('exclusions').doc(id);
+      if (was) await ref.delete();
+      else await ref.set({ subject: d.subject, trial: t.label, note: '', by: state.me, at: new Date().toISOString() });
+      setSave('live', 'Saved to the shared exclusion list');
+    } catch (e) {
+      if (was) state.excl.set(id, was); else state.excl.delete(id);
+      refresh();
+      if (e && e.code === 'invalid_argument') { state.canWrite = false; refresh(); setSave('off', 'You can view this list but not change it'); }
+      else setSave('off', 'Could not save that change. Try again.');
+    }
+  }
+  async function saveNote(i, note) {
+    const d = state.data[state.subj], t = d.trials[i], id = docId(d.subject, t.label);
+    const ex = state.excl.get(id);
+    if (!ex || !state.db) return;
+    ex.note = note.slice(0, 300);
+    try { await state.db.collection('exclusions').doc(id).update({ note: ex.note }); setSave('live', 'Reason saved'); }
+    catch (e) { setSave('off', 'Could not save the reason'); }
+  }
+
+  function refresh() { renderRail(); renderSubject(); renderPlots(); renderExList(); }
+
+  // ---------- selection & loading ----------
+  async function select(subj) {
+    state.subj = subj; state.pinned = null;
+    store('uob-review-subj', subj);
+    renderRail(); renderSubject(); renderPlots();
+    if (!state.data[subj]) {
+      try {
+        const r = await fetch('data/' + subj + '.json');
+        state.data[subj] = await r.json();
+      } catch (e) {
+        $('subjPanel').innerHTML = '<div class="empty">Could not load ' + esc(subj) + '. Reload the page to try again.</div>';
+        return;
+      }
+      if (state.subj === subj) { renderSubject(); renderPlots(); }
+    }
+  }
+
+  $('optEx').addEventListener('change', (e) => document.body.classList.toggle('hide-ex', !e.target.checked));
+  $('optBand').addEventListener('change', (e) => document.body.classList.toggle('hide-band', !e.target.checked));
+  $('copyCsv').addEventListener('click', () => {
+    const text = csvText();
+    const done = () => { $('exMsg').textContent = 'Copied ' + (text.split('\n').length - 2) + ' rows'; };
+    const fallback = () => {
+      let ta = document.querySelector('textarea.csv');
+      if (!ta) { ta = document.createElement('textarea'); ta.className = 'csv'; ta.readOnly = true; $('exlist').prepend(ta); }
+      ta.value = text; ta.focus(); ta.select();
+      $('exMsg').textContent = 'Select-all is ready: press Ctrl/Cmd+C to copy';
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  async function boot() {
+    try {
+      state.index = await (await fetch('data/index.json')).json();
+    } catch (e) {
+      $('subjPanel').innerHTML = '<div class="empty">The participant data could not be loaded. Reload the page to try again.</div>';
+      return;
+    }
+    const first = recall('uob-review-subj');
+    const start = state.index.subjects.some((s) => s.subject === first) ? first : state.index.subjects[0].subject;
+    select(start);
+    renderExList();
+    connect();
+  }
+
+  async function connect() {
+    const c = window.claude;
+    if (!c || !c.use) { setSave('off', 'Exclusions can only be saved when this page is opened in Claude'); return; }
+    const [db, user, dl] = await Promise.all([c.use('db'), c.use('user'), c.use('downloads')]);
+    state.user = user;
+    if (dl) {
+      const b = $('saveCsv'); b.hidden = false;
+      b.addEventListener('click', async () => {
+        try { await dl.save({ filename: 'uob_excluded_trials.csv', data: csvText() }); $('exMsg').textContent = 'Saved'; }
+        catch (e) { $('exMsg').textContent = 'The file was not saved'; }
+      });
+    }
+    if (user) {
+      state.me = await user.id();
+      const cw = await user.can('data.write');
+      if (cw === false) state.canWrite = false;
+    }
+    if (!db) { setSave('off', 'Sign in to Claude to see and save the shared exclusion list'); return; }
+    state.db = db;
+    const timer = setTimeout(() => { if (!state.live) setSave('off', 'The shared list is not reachable yet. Changes may not save.'); }, 10000);
+    db.collection('exclusions').onSnapshot((snap) => {
+      const m = new Map();
+      snap.docs.forEach((d) => { const v = d.data(); if (v && v.subject && v.trial) m.set(d.id, { ...v }); });
+      state.excl = m;
+      if (!snap.metadata.fromCache) { clearTimeout(timer); state.live = true;
+        setSave('live', state.canWrite ? 'Shared exclusion list · changes save automatically' : 'Shared exclusion list · view only'); }
+      refresh();
+    }, (e) => { clearTimeout(timer); setSave('off', 'The shared list stopped updating. Reload to reconnect.'); });
+  }
+
+  boot();
+})();
+</script>

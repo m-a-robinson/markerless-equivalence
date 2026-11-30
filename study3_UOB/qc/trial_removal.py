@@ -10,7 +10,7 @@ Three outlier definitions, lenient to strict (from the stride checks of run_qc.p
     major        any 'major' stride flag: RMSD > 8 deg, angle jump, or >= 3 variables
     strict       any stride flag, also 'minor' (robust z > 4 and RMSD > 3 deg)
 
-Trial membership is recovered from the data (trials.py).  Run run_qc.py --conds UOB --out uob first.
+Trial membership comes from the trial labels in the raw text export (rawtext.py, trials.real_trial_map).  Run run_qc.py --conds UOB --out uob first.
 Usage: python3 trial_removal.py
 Writes uob/results/trial_map.csv, trials_to_remove.csv, cycles_remaining.csv and uob/figures/cycles_remaining.jpg
 """
@@ -28,6 +28,7 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 import s3common as c  # noqa: E402
+import rawtext as rt  # noqa: E402
 import trials as T  # noqa: E402
 
 COND = 'UOB'
@@ -70,7 +71,7 @@ def main():
     map_rows, remove_rows, count_rows, notes_all = [], [], [], {}
 
     for subj in subjects:
-        tmap, trials, seg, keep, notes = T.trial_map(cells, COND, subj, files)
+        tmap, trials, seg, keep, notes = T.real_trial_map(rt.load_subject(subj), files)
         notes_all[subj] = notes
         nexp = {s: cells[(COND, subj, T.side_files(files, s)[0])].strides.shape[1] for s in 'LRP'}
         for s in 'LRP':
@@ -98,7 +99,7 @@ def main():
             k = tr['trial']
             if k in tiers['strict']:
                 remove_rows.append(dict(
-                    subject=subj, trial=k,
+                    subject=subj, trial=k, trial_label=tr['label'],
                     removed_from_tier='gross' if k in tiers['gross'] else 'major' if k in tiers['major'] else 'strict',
                     L_strides=' '.join(str(t + 1) for t in tr['L']), R_strides=' '.join(str(t + 1) for t in tr['R']),
                     pelvis_strides=' '.join(str(t + 1) for t in tr['P']),
@@ -116,6 +117,7 @@ def main():
             row[f'R_{name}'] = sum(len(tr['R']) for tr in trials if tr['trial'] not in rm)
             row[f'ok_{name}'] = int(min(row[f'L_{name}'], row[f'R_{name}']) >= MIN_CYCLES)
         row['trial_sizes_L/R'] = ' '.join(f'{len(tr["L"])}/{len(tr["R"])}' for tr in trials)
+        row['trials_removed_gross_labels'] = ' '.join(tr['label'] for tr in trials if tr['trial'] in tiers['gross'])
         row['notes'] = '; '.join(notes)
         count_rows.append(row)
 
