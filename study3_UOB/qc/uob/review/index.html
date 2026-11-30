@@ -129,6 +129,13 @@ svg.viz path.cyc.flag { stroke-width: 2; }
 svg.viz path.cyc.dup { stroke-dasharray: 2 3; }
 svg.viz path.cyc.ex { stroke: var(--ink-3) !important; stroke-dasharray: 3 3; opacity: 0.45; }
 svg.viz path.hit { fill: none; stroke: transparent; stroke-width: 8; cursor: pointer; }
+svg.viz path.pm { fill: none; stroke: var(--ink-3); stroke-width: 1; opacity: 0.6; }
+svg.viz path.pm.low { stroke: var(--bad); }
+svg.viz path.pm.sel { stroke: var(--accent); stroke-width: 2.4; opacity: 1; }
+svg.viz path.pm.before { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 3; opacity: 0.9; }
+svg.viz path.gm { fill: none; stroke: var(--mean); stroke-width: 2; }
+.hide-before svg.viz path.pm.before { display: none; }
+.progress { padding: 18px 14px; color: var(--ink-2); font-size: 0.85rem; }
 .hide-ex svg.viz .ex { display: none; }
 .hide-band svg.viz .band { display: none; }
 .empty { padding: 30px 14px; color: var(--ink-2); }
@@ -196,6 +203,19 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
           <span>Hover a curve to identify the cycle; click it to exclude or include it.</span>
         </div>
         <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="panel" id="meansPanel">
+        <h2><span>Participant means · kept cycles only</span><span id="meansStat"></span></h2>
+        <div class="controls">
+          <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1" opacity="0.6"></line></svg>One participant's mean</span>
+          <span class="key"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="2"></line></svg>Mean of participant means ± 1 SD</span>
+          <span class="key" style="color:var(--accent)"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="2.4"></line></svg>Selected participant</span>
+          <label><input type="checkbox" id="optBefore" checked> <span style="color:var(--accent)">dashed: selected participant before exclusions</span></label>
+          <span class="key" style="color:var(--bad)"><svg width="22" height="6"><line x1="0" y1="3" x2="22" y2="3" stroke="currentColor" stroke-width="1"></line></svg>Fewer than 10 cycles on that side</span>
+          <span>Hover a line to name the participant; click it to review them.</span>
+        </div>
+        <div class="cards" id="meanCards"><div class="progress">Loading all participants…</div></div>
       </section>
 
       <section class="panel">
@@ -537,13 +557,124 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
     catch (e) { setSave('off', 'Could not save the reason'); }
   }
 
-  function refresh() { renderRail(); renderSubject(); renderPlots(); renderExList(); }
+  // ---------- participant means (all participants, kept cycles only) ----------
+  function sideMean(d, code, side, applyExcl) {
+    const ser = d.vars[code][side];
+    const idx = [];
+    ser.c.forEach((_, i) => {
+      const [os, oi] = owner(ser, side, i), cx = d.cycles[os][oi];
+      if (cx.dup) return;
+      if (applyExcl && isEx(cid(d, os, cx))) return;
+      idx.push(i);
+    });
+    if (!idx.length) return null;
+    return ser.c[0].map((_, j) => idx.reduce((a, i) => a + ser.c[i][j], 0) / idx.length);
+  }
+
+  function plotMeansSVG(lines, before, label) {
+    const n = lines.length;
+    const gm = lines[0].m.map((_, j) => lines.reduce((a, l) => a + l.m[j], 0) / n);
+    const gs = gm.map((m, j) => n > 1 ? Math.sqrt(lines.reduce((a, l) => a + (l.m[j] - m) ** 2, 0) / (n - 1)) : 0);
+    let lo = Infinity, hi = -Infinity;
+    for (const l of lines) for (const v of l.m) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (before) for (const v of before) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    if (hi - lo < 4) { const c = (hi + lo) / 2; lo = c - 2; hi = c + 2; }
+    const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const x = (i) => M.l + (W - M.l - M.r) * i / 100;
+    const y = (v) => M.t + (H - M.t - M.b) * (hi - v) / (hi - lo);
+    const pathOf = (arr) => 'M' + arr.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('L');
+    let g = '';
+    for (const tv of niceTicks(lo, hi, 4)) {
+      g += `<line class="grid" x1="${M.l}" x2="${W - M.r}" y1="${y(tv).toFixed(1)}" y2="${y(tv).toFixed(1)}"></line>
+            <text x="${M.l - 4}" y="${(y(tv) + 3).toFixed(1)}" text-anchor="end">${tv}</text>`;
+    }
+    for (const xv of [0, 50, 100]) g += `<text x="${x(xv)}" y="${H - 4}" text-anchor="middle">${xv}</text>`;
+    g += `<line class="axis" x1="${M.l}" x2="${M.l}" y1="${M.t}" y2="${H - M.b}"></line>`;
+    const up = gm.map((m, i) => x(i).toFixed(1) + ' ' + y(m + gs[i]).toFixed(1));
+    const dn = gm.map((m, i) => x(i).toFixed(1) + ' ' + y(m - gs[i]).toFixed(1)).reverse();
+    g += `<path class="band" d="M${up.join('L')}L${dn.join('L')}Z"></path>`;
+    let ls = '', hit = '', sel = '';
+    for (const l of lines) {
+      const p = pathOf(l.m);
+      if (l.s === state.subj) sel = `<path class="pm sel" d="${p}"></path>`;
+      else ls += `<path class="pm ps-${l.s}${l.low ? ' low' : ''}" d="${p}"></path>`;
+      hit += `<path class="hit" d="${p}" data-subj="${l.s}" data-n="${l.n}"></path>`;
+    }
+    const bef = before ? `<path class="pm before" d="${pathOf(before)}"></path>` : '';
+    return `<svg class="viz" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}<g>${ls}</g><path class="gm" d="${pathOf(gm)}"></path>${bef}${sel}<g>${hit}</g></svg>`;
+  }
+
+  function renderMeans() {
+    const box = $('meanCards');
+    const subs = state.index.subjects.map((s) => s.subject);
+    const loaded = subs.filter((s) => state.data[s]);
+    if (loaded.length < subs.length) {
+      box.innerHTML = `<div class="progress">Loading participants: ${loaded.length} of ${subs.length}…</div>`;
+      return;
+    }
+    const min = state.index.min_cycles;
+    const count = (d, side) => d.cycles[side].filter((x) => !x.dup && !isEx(cid(d, side, x))).length;
+    const cnt = {};
+    for (const s of subs) { const d = state.data[s]; cnt[s] = { L: count(d, 'L'), R: count(d, 'R') }; }
+    const panel = (code, side, title, label) => {
+      const lines = [];
+      for (const s of subs) {
+        const d = state.data[s], m = sideMean(d, code, side, true);
+        const n = side === 'P' ? cnt[s].R : cnt[s][side];
+        if (m) lines.push({ s, m, n, low: n < min });
+      }
+      const cur = state.data[state.subj];
+      const before = cur && state.index.subjects.find((x) => x.subject === state.subj) &&
+        (kept(state.index.subjects.find((x) => x.subject === state.subj)).ex ? sideMean(cur, code, side, false) : null);
+      return `<div class="plot" data-title="${esc(title)}"><div class="side">${esc(label)}</div>${plotMeansSVG(lines, before, title + ' ' + label)}</div>`;
+    };
+    const pv = state.index.variables.filter((v) => v.pelvis);
+    let html = `<div class="card pelvis"><h3>Pelvis<small>${subs.length} participants</small></h3><div class="pair three">` +
+      pv.map((v) => panel(v.code, 'P', v.title, v.title.replace('Pelvis ', '').toUpperCase())).join('') + '</div></div>';
+    for (const v of state.index.variables) {
+      if (v.pelvis) continue;
+      html += `<div class="card"><h3>${esc(v.title)}${v.flat ? '<small>constrained in this model, flat for most participants</small>' : ''}</h3><div class="pair">` +
+        panel(v.code, 'L', v.title, 'LEFT') + panel(v.code, 'R', v.title, 'RIGHT') + '</div></div>';
+    }
+    box.innerHTML = html;
+    const nEx = state.excl.size;
+    $('meansStat').textContent = `${subs.length} participants · ${nEx} cycle${nEx === 1 ? '' : 's'} excluded`;
+    box.querySelectorAll('path.hit').forEach((p) => {
+      p.addEventListener('pointerenter', (e) => {
+        hlMean(p.dataset.subj);
+        const tip = $('tip'), side = p.closest('.plot').querySelector('.side').textContent;
+        tip.innerHTML = `<b>${esc(p.dataset.subj)}</b> · ${esc(p.closest('.plot').dataset.title)}<br>${esc(p.dataset.n)} ${side === 'LEFT' ? 'left' : 'right'} cycles kept` +
+          (+p.dataset.n < min ? ` (below ${min})` : '') + '<br>Click to review this participant';
+        tip.hidden = false; moveTip(e);
+      });
+      p.addEventListener('pointermove', moveTip);
+      p.addEventListener('pointerleave', () => { $('tip').hidden = true; hlMean(null); });
+      p.addEventListener('click', () => { $('tip').hidden = true; select(p.dataset.subj); scrollTo({ top: 0, behavior: 'smooth' }); });
+    });
+  }
+  let hlMeanStyle = null;
+  function hlMean(s) {
+    if (!hlMeanStyle) { hlMeanStyle = document.createElement('style'); document.head.appendChild(hlMeanStyle); }
+    hlMeanStyle.textContent = s && s !== state.subj ? `#meanCards path.pm.ps-${s}{stroke:var(--ink);stroke-width:2.2;opacity:1}` : '';
+  }
+
+  async function loadAll() {
+    for (const e of state.index.subjects) {
+      if (state.data[e.subject]) continue;
+      try { state.data[e.subject] = await (await fetch('data/' + e.subject + '.json')).json(); }
+      catch (err) { $('meanCards').innerHTML = '<div class="progress">Could not load every participant. Reload the page to try again.</div>'; return; }
+      renderMeans();
+    }
+    renderMeans();
+  }
+
+  function refresh() { renderRail(); renderSubject(); renderPlots(); renderExList(); renderMeans(); }
 
   // ---------- loading ----------
   async function select(subj) {
     state.subj = subj;
     store('uob-review-subj', subj);
-    renderRail(); renderSubject(); renderPlots();
+    renderRail(); renderSubject(); renderPlots(); renderMeans();
     if (!state.data[subj]) {
       try { state.data[subj] = await (await fetch('data/' + subj + '.json')).json(); }
       catch (e) { $('subjPanel').innerHTML = '<div class="empty">Could not load ' + esc(subj) + '. Reload the page to try again.</div>'; return; }
@@ -572,6 +703,8 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
     select(state.index.subjects.some((s) => s.subject === first) ? first : state.index.subjects[0].subject);
     renderExList();
     connect();
+    loadAll();
+    $('optBefore').addEventListener('change', (e) => document.body.classList.toggle('hide-before', !e.target.checked));
   }
 
   async function connect() {
