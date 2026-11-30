@@ -113,6 +113,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 .card h3 small { font-weight: 400; color: var(--ink-3); font-size: 0.72rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .pair.one { grid-template-columns: 1fr; }
+.card.pelvis { grid-column: 1 / -1; }
+.pair.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .pair.three { grid-template-columns: minmax(0, 1fr); } }
 .plot { min-width: 0; }
 .plot .side { font-size: 0.7rem; color: var(--ink-2); font-weight: 600; letter-spacing: 0.06em; }
 svg.viz { width: 100%; height: auto; display: block; }
@@ -382,15 +385,19 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
   function renderPlots() {
     const d = state.data[state.subj], box = $('cards');
     if (!d) { box.innerHTML = ''; return; }
-    let html = '';
+    const pv = state.index.variables.filter((v) => v.pelvis);
+    let html = `<div class="card pelvis"><h3>Pelvis<small>cycles cut at right-side events</small></h3><div class="pair three">` +
+      pv.map((v) => `<div class="plot" data-title="${esc(v.title)}"><div class="side">${esc(v.title.replace('Pelvis ', '').toUpperCase())}</div>${plotSVG(d, d.vars[v.code].P, 'P', state.index.group[v.code + 'V'], v.title)}</div>`).join('') +
+      '</div></div>';
     for (const v of state.index.variables) {
+      if (v.pelvis) continue;
       const sv = d.vars[v.code];
       const sides = v.pelvis ? [['P', 'Pelvis (right-side cycles)']] : [['L', 'Left'], ['R', 'Right']];
       html += `<div class="card" data-title="${esc(v.title)}"><h3>${esc(v.title)}${v.flat ? '<small>constrained in this model, flat for most participants</small>' : ''}</h3>
         <div class="pair${v.pelvis ? ' one' : ''}">`;
       for (const [s, lab] of sides) {
         const file = v.pelvis ? v.code + 'V' : s + v.code + 'V';
-        html += `<div class="plot"><div class="side">${esc(lab.toUpperCase())}</div>${plotSVG(d, sv[s], s, state.index.group[file], lab + ' ' + v.title)}</div>`;
+        html += `<div class="plot" data-title="${esc(v.title)}"><div class="side">${esc(lab.toUpperCase())}</div>${plotSVG(d, sv[s], s, state.index.group[file], lab + ' ' + v.title)}</div>`;
       }
       html += '</div></div>';
     }
@@ -409,7 +416,7 @@ textarea.csv { width: 100%; height: 110px; font-family: var(--f-data); font-size
 
   function showTip(e, p) {
     const d = state.data[state.subj], os = p.dataset.os, x = d.cycles[os][+p.dataset.oi];
-    const title = p.closest('.card').dataset.title;
+    const title = p.closest('.plot').dataset.title;
     const tip = $('tip');
     tip.innerHTML = `<b>${os === 'L' ? 'Left' : 'Right'} cycle ${x.o} · trial ${esc(d.trials[x.k].folder)}</b> (G${x.g})` +
       (p.dataset.flag ? `<br>QC ${esc(p.dataset.flag)} in ${esc(title)}` : '') +
