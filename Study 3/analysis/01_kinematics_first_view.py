@@ -9,6 +9,7 @@ The marker-based model of the MLMB trials (MB) is summarised too, as the Study 2
 
 Processing (deliberately minimal - this is not the QC):
 * the V3D mean / SD columns are dropped; only stride columns are used;
+* UOB/WU pelvis tilt and obliquity are multiplied by -1 (``s3data.SIGN_FLIP``) to match the ML/MLMB convention;
 * exact duplicate strides (export artefacts) are dropped; strides with any NaN are dropped;
 * participant mean = mean of that participant's strides; group mean +/- SD = across participant means (N - 1);
 * the comparison figure and the table use only participants present in all four conditions.
@@ -71,7 +72,7 @@ def load_all(speed):
                     checks.append(dict(cond=c, subject=subj, file=f, issue='file missing', value=''))
                     continue
                 cv = S.read_file(p)
-                st = cv.strides
+                st = cv.strides * S.sign(c, f)        # UOB/WU pelvis tilt and obliquity flipped (see s3data.SIGN_FLIP)
                 dup = S.duplicate_mask(st)
                 nan = np.isnan(st).any(0)
                 use = ~dup & ~nan

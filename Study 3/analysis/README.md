@@ -13,7 +13,7 @@ Outputs exist for `NP` and `N`.
 | ML, observed markerless | `Text Observe ML/Pxxx/<speed>/` | `*.txt` |
 | MLMB, observed with markers on | `Text MLMB Dec25/Pxxx/<speed>/ML/` | `*.txt` (MB = `/MB/`, the same trials with the marker-based model) |
 
-Processing is kept to a minimum. The V3D mean and SD columns are dropped, and exact duplicate strides and strides containing NaN are removed.
+Processing is kept to a minimum. The V3D mean and SD columns are dropped, UOB/WU pelvic tilt and obliquity are sign-flipped, and exact duplicate strides and strides containing NaN are removed.
 Each participant's mean is the mean of their strides, and the group mean ± SD is taken across participant means.
 The figures and the summary table use the **23 participants who are in all four conditions** (P005–P029, minus P020, which has no UOB/WU, and P026, which has no MLMB).
 
@@ -24,18 +24,16 @@ Push the speed folder and the speed-by-participant × condition summary can be a
 
 ## What the first view shows (NP, right side; `results/kinematics_summary_NP.csv`)
 
-1. **The pelvis in UOB/WU uses a different definition from ML/MLMB.** Pelvis tilt is about −8° in UOB/WU vs +9° in ML/MLMB (23 of 24 participants are negative in UOB, none in ML).
-   UOB pelvis tilt and obliquity match the *negated* ML curves (RMSD 1.7° and 1.0°), while pelvis rotation matches without negation (r = 0.99).
-   That's the pattern you'd expect from a pelvis or lab frame rotated 180° about the vertical axis.
-   The UOB/WU pelvis files are also a different V3D variable (`DERIVED / PELVIS_ANGLE / THETA_X_DEG`) from ML (`LINK_MODEL_BASED / Right Pelvic Angles`).
-   Their V3D mean column doesn't reproduce the exported strides, and they have fewer strides than the hip/knee/ankle files.
-   **Re-export the UOB/WU pelvis with the same definition before comparing.**
+1. **Pelvis sign convention.** The raw UOB/WU pelvis export (`DERIVED / PELVIS_ANGLE`) has tilt and obliquity with the opposite sign to the ML/MLMB link-model pelvic angles.
+   **UOB/WU pelvic tilt and obliquity are multiplied by −1 on load** (`s3data.SIGN_FLIP`); pelvis rotation is unchanged.
+   After the flip, the group-mean RMSD vs UOB is 0.8 (WU), 1.8 (ML) and 1.2° (MLMB) for tilt, and 0.3, 1.0 and 2.2° for obliquity.
+   The UOB/WU pelvis files still have fewer strides than the hip/knee/ankle files, and their V3D mean column doesn't match the exported strides (a QC item).
 2. **UOB vs WU** (both unobserved, same pipeline) agree closely. The group-mean RMSD is ≤ 1.6° in every variable.
 3. **The observed conditions differ from UOB by about 1–4° in several variables.** The largest group-mean differences vs UOB (ML / MLMB) are:
    * hip flexion, 2.5 / 2.8° RMSD (more flexion in early stance, ROM 49 vs 44°);
    * knee rotation, 3.8 / 3.4°;
    * ankle dorsiflexion, 2.2 / 3.6° (around initial contact);
-   * MLMB only: hip adduction (2.7°), knee flexion (2.8°) and ankle inversion (3.1°).
+   * MLMB only: hip adduction (2.7°), knee flexion (2.8°), ankle inversion (3.1°) and pelvis obliquity (2.2°, larger mid-swing drop).
 
    Foot progression, hip adduction (ML), knee varus and knee flexion (ML) are within about 1°.
    **Caution:** UOB/WU were processed through a different pipeline (`3DOF 8HZ … pose_filt_0.c3d`) from ML/MLMB (Theia sessions).

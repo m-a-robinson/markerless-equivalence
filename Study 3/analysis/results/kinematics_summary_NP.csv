@@ -1,14 +1,14 @@
 variable,file,condition,speed,n,cycle_mean_mean,cycle_mean_sd,min_mean,min_sd,max_mean,max_sd,ROM_mean,ROM_sd,groupmean_RMSD_vs_UOB,groupmean_max_absdiff_vs_UOB,at_%cycle,participant_RMSD_vs_UOB_median,participant_RMSD_vs_UOB_IQR
-Pelvis Anterior Tilt,PEX,UOB,,23,-7.75,2.53,-8.94,2.62,-6.45,2.44,2.49,0.64,,,,,
-Pelvis Anterior Tilt,PEX,WU,,23,-8.34,1.56,-9.9,1.56,-6.64,1.5,3.26,0.68,0.8,1.32,20,1.17,0.8-1.7
-Pelvis Anterior Tilt,PEX,ML,NP,23,9.32,1.62,6.88,1.85,11.31,1.49,4.44,1.04,17.12,18.74,74,17.47,15.2-19.2
-Pelvis Anterior Tilt,PEX,MLMB,NP,23,8.73,2.17,6.89,2.19,10.44,2.26,3.55,0.93,16.52,18.37,61,15.77,14.8-18.8
-Pelvis Anterior Tilt,PEX,MLMB-MB,NP,23,10.68,6.28,9.16,6.32,12.46,6.24,3.3,1.09,18.45,19.63,52,18.9,12.5-23.7
-Pelvis Obliquity,PEY,UOB,,23,0.01,0.84,-3.25,1.27,3.33,1.58,6.58,2.06,,,,,
-Pelvis Obliquity,PEY,WU,,23,-0.03,0.66,-3.57,1.27,3.6,1.23,7.17,2.05,0.28,0.54,14,1.09,0.8-1.4
-Pelvis Obliquity,PEY,ML,NP,23,-0.18,0.73,-4.44,1.52,3.86,0.92,8.3,1.96,2.6,5.77,98,3.7,3.5-4.7
-Pelvis Obliquity,PEY,MLMB,NP,23,-0.03,0.41,-4.62,1.15,4.49,1.31,9.11,2.25,3.02,5.96,98,3.83,3.3-4.3
-Pelvis Obliquity,PEY,MLMB-MB,NP,23,0.64,1.28,-3.75,1.9,4.92,1.98,8.68,2.9,2.54,5.5,16,3.35,2.9-3.9
+Pelvis Anterior Tilt,PEX,UOB,,23,7.75,2.53,6.45,2.44,8.94,2.62,2.49,0.64,,,,,
+Pelvis Anterior Tilt,PEX,WU,,23,8.34,1.56,6.64,1.5,9.9,1.56,3.26,0.68,0.8,1.32,20,1.17,0.8-1.7
+Pelvis Anterior Tilt,PEX,ML,NP,23,9.32,1.62,6.88,1.85,11.31,1.49,4.44,1.04,1.81,2.75,73,1.64,1.3-2.1
+Pelvis Anterior Tilt,PEX,MLMB,NP,23,8.73,2.17,6.89,2.19,10.44,2.26,3.55,0.93,1.18,2.22,63,1.69,1.1-2.2
+Pelvis Anterior Tilt,PEX,MLMB-MB,NP,23,10.68,6.28,9.16,6.32,12.46,6.24,3.3,1.09,3.06,4.39,46,5.48,2.6-8.5
+Pelvis Obliquity,PEY,UOB,,23,-0.01,0.84,-3.33,1.58,3.25,1.27,6.58,2.06,,,,,
+Pelvis Obliquity,PEY,WU,,23,0.03,0.66,-3.6,1.23,3.57,1.27,7.17,2.05,0.28,0.54,14,1.09,0.8-1.4
+Pelvis Obliquity,PEY,ML,NP,23,-0.18,0.73,-4.44,1.52,3.86,0.92,8.3,1.96,0.96,1.72,0,1.57,1.0-2.0
+Pelvis Obliquity,PEY,MLMB,NP,23,-0.03,0.41,-4.62,1.15,4.49,1.31,9.11,2.25,2.24,3.27,71,2.36,2.0-3.4
+Pelvis Obliquity,PEY,MLMB-MB,NP,23,0.64,1.28,-3.75,1.9,4.92,1.98,8.68,2.9,2.43,4.72,21,3.0,2.6-3.8
 Pelvis Rotation,PEZ,UOB,,23,0.82,3.44,-5.9,4.19,7.81,3.64,13.71,3.63,,,,,
 Pelvis Rotation,PEZ,WU,,23,0.19,2.1,-5.75,3.22,6.3,2.64,12.06,3.98,1.06,2.05,20,2.32,1.5-3.1
 Pelvis Rotation,PEZ,ML,NP,23,-1.06,1.64,-7.77,3.3,6.48,1.8,14.25,4.4,1.97,2.97,28,2.42,2.2-2.9

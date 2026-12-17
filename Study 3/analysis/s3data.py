@@ -49,6 +49,15 @@ COND_LABEL = {'UOB': 'Unobserved (UOB)', 'WU': 'Unobserved warm-up (WU)', 'ML': 
               'MLMB': 'Observed markerless, markers on (MLMB)', 'MLMB-MB': 'Marker-based (MLMB trials)'}
 SPEEDS = ['NP', 'VS', 'S', 'N', 'F', 'VF']
 
+# The UOB/WU pelvis export (DERIVED PELVIS_ANGLE) has the opposite sign convention for tilt and obliquity to the
+# ML/MLMB link-model pelvic angles (pelvis/lab frame rotated 180 deg about vertical).  These are multiplied by -1 on
+# load so that all conditions share the ML/MLMB convention.  Pelvis rotation is unaffected.
+SIGN_FLIP = {('UOB', 'PEX'), ('UOB', 'PEY'), ('WU', 'PEX'), ('WU', 'PEY')}
+
+
+def sign(cond: str, code: str) -> float:
+    return -1.0 if (cond, code) in SIGN_FLIP else 1.0
+
 
 def title(code: str) -> str:
     if code.startswith('PE'):
