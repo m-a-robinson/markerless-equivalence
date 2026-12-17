@@ -48,9 +48,9 @@ Push the speed folder and the speed-by-participant × condition summary can be a
 * ML P005 NP has 6 strides in some files and 7 in others.
 * `Text WU 3DOF/` has 5 stray files at the top level (RHX, RHY, RHZ, RKX, RKY) that don't belong to any participant.
 
-## SPM: UOB vs MLMB (`02_spm_UOB_vs_MLMB.py`)
+## SPM: UOB vs MLMB and UOB vs ML (`02_spm_UOB_vs_observed.py --vs MLMB|ML`)
 
-Run `python3 02_spm_UOB_vs_MLMB.py --speed NP` after `01_…`. It needs **spm1d 0.4.x** (`pip install "spm1d<0.5"`; 0.5 changed the API).
+Run `python3 02_spm_UOB_vs_observed.py --vs MLMB` (or `--vs ML`) after `01_…`. It needs **spm1d 0.4.x** (`pip install "spm1d<0.5"`; 0.5 changed the API).
 The test is an spm1d paired t-test (MLMB − UOB), two-tailed, with α = 0.05/12 as in the Study 2 paper; paired n = 23.
 The black bar under each panel marks where p < α.
 Outputs are `figures/spm_UOB_vs_MLMB_{R,L}_NP.jpg` and `results/spm_UOB_vs_MLMB_NP.csv` (significant intervals and cluster p-values).
@@ -58,3 +58,8 @@ Outputs are `figures/spm_UOB_vs_MLMB_{R,L}_NP.jpg` and `results/spm_UOB_vs_MLMB_
 Right side, % of the cycle significant: pelvis rotation and foot progression 0 %; pelvis tilt 10 %; knee varus 11 %; hip adduction 38 %;
 knee flexion 40 %; hip flexion 43 %; hip rotation 50 %; ankle dorsiflexion 52 %; pelvis obliquity 80 %; knee rotation 88 %; ankle inversion 100 %.
 Many differences are small (1–4°) but consistent across participants. They are before QC and confounded by the different UOB/WU vs Theia processing pipelines.
+
+UOB vs ML (paired n = 24; P026 is included because it has ML data), right side, % of the cycle significant: hip adduction, pelvis rotation and foot progression 0 %;
+knee flexion 7 %; knee varus 20 %; pelvis obliquity 30 %; hip rotation 38 %; ankle dorsiflexion 46 %; pelvis tilt 50 %; hip flexion 58 %;
+ankle inversion 98 %; knee rotation 100 %.
+Compared with UOB vs MLMB, ML is closer to UOB in hip adduction, knee flexion and pelvis obliquity. Wearing markers may itself change those.

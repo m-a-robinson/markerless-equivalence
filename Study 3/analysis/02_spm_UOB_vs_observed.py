@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Study 3: UOB vs MLMB group mean +/- 1 SD with an spm1d paired t-test bar under each panel (before QC).
+"""Study 3: UOB vs MLMB (or ML, ``--vs ML``) group mean +/- 1 SD with an spm1d paired t-test bar under each panel (before QC).
 
 * participant means from ``results/participant_means_<speed>.npz`` (written by ``01_kinematics_first_view.py``;
   UOB/WU pelvic tilt and obliquity already sign-flipped);
-* participants with both UOB and MLMB data for the variable (paired);
+* participants with both UOB and the compared condition for the variable (paired);
 * spm1d paired t-test, two-tailed, RFT family-wise control across the gait cycle; alpha Bonferroni-corrected for the
   12 variables (0.05/12), as in the Study 2 equivalence paper; ``--alpha 0.05`` for the uncorrected test;
 * black bar under the panel where |t| exceeds the critical threshold.
 
-Outputs: ``figures/spm_UOB_vs_MLMB_<side>_<speed>.jpg`` and ``results/spm_UOB_vs_MLMB_<speed>.csv``
+Outputs: ``figures/spm_UOB_vs_<vs>_<side>_<speed>.jpg`` and ``results/spm_UOB_vs_<vs>_<speed>.csv``
 (per variable and side: n, t*, % of cycle significant, significant intervals, cluster p-values).
 
-Usage:  python3 02_spm_UOB_vs_MLMB.py [--speed NP] [--alpha 0.0041667]
+Usage:  python3 02_spm_UOB_vs_observed.py [--vs MLMB|ML] [--speed NP] [--alpha 0.0041667]
 """
 from __future__ import annotations
 
@@ -31,9 +31,9 @@ import s3data as S
 HERE = Path(__file__).resolve().parent
 FIG, RES = HERE / 'figures', HERE / 'results'
 A, B = 'UOB', 'MLMB'
-COL = {'UOB': '#257de0', 'MLMB': '#b3261e'}
-LS = {'UOB': '-', 'MLMB': (0, (4, 1.5))}
-LABEL = {'UOB': 'UOB (unobserved)', 'MLMB': 'MLMB (observed, markers on)'}
+COL = {'UOB': '#257de0', 'MLMB': '#b3261e', 'ML': '#f47230'}
+LS = {'UOB': '-', 'MLMB': (0, (4, 1.5)), 'ML': (0, (4, 1.5))}
+LABEL = {'UOB': 'UOB (unobserved)', 'MLMB': 'MLMB (observed, markers on)', 'ML': 'ML (observed)'}
 PANELS = ['PEX', 'PEY', 'PEZ', 'HX', 'HY', 'HZ', 'KX', 'KY', 'KZ', 'AX', 'AY', 'FP']
 YLIM = [(-10, 30), (-15, 15), (-30, 30), (-30, 60), (-30, 30), (-30, 30), (-10, 70), (-30, 30), (-30, 30),
         (-30, 30), (-30, 30), (-30, 30)]
@@ -59,8 +59,11 @@ def paired(z, f):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--speed', default='NP')
+    ap.add_argument('--vs', default='MLMB', choices=['MLMB', 'ML'], help='observed condition compared with UOB')
     ap.add_argument('--alpha', type=float, default=0.05 / 12, help='default 0.05/12 (Bonferroni, 12 variables)')
     args = ap.parse_args()
+    global B
+    B = args.vs
     z = np.load(RES / f'participant_means_{args.speed}.npz')
     x = np.arange(101)
     rows = []
@@ -82,7 +85,7 @@ def main():
                                  t_star=round(float(spm.zstar), 3), pct_cycle_significant=round(100 * sig.mean(), 1),
                                  significant_intervals='; '.join(f'{s}-{e}' for s, e in iv),
                                  clusters=clusters,
-                                 max_mean_diff_MLMB_minus_UOB=round(float(np.abs((b - a).mean(0)).max()), 2)))
+                                 max_abs_mean_diff_vs_minus_UOB=round(float(np.abs((b - a).mean(0)).max()), 2)))
 
             r, c = divmod(k, 3)
             inner = outer[r, c].subgridspec(2, 1, height_ratios=[10, 0.7], hspace=0.12)
@@ -116,14 +119,14 @@ def main():
                    + [Line2D([0], [0], color='k', lw=5, label='SPM paired t-test, p < α')],
                    loc='upper center', ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, 0.99),
                    handlelength=2.6)
-        fig.text(0.5, 0.935, f'Group mean ± 1 SD; paired n = {"/".join(map(str, n))}; MLMB speed block {args.speed}; '
+        fig.text(0.5, 0.935, f'Group mean ± 1 SD; paired n = {"/".join(map(str, n))}; {B} speed block {args.speed}; '
                  f'α = {alpha_txt}; {"right" if side == "R" else "left"} side; before QC',
                  ha='center', fontsize=6.5, color='0.3')
-        out = FIG / f'spm_UOB_vs_MLMB_{side}_{args.speed}.jpg'
+        out = FIG / f'spm_UOB_vs_{B}_{side}_{args.speed}.jpg'
         fig.savefig(out, dpi=300); plt.close(fig)
         print('wrote', out)
 
-    with open(RES / f'spm_UOB_vs_MLMB_{args.speed}.csv', 'w', newline='') as fh:
+    with open(RES / f'spm_UOB_vs_{B}_{args.speed}.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     for rw in rows:
         print(f"{rw['variable']:24s} n={rw['n']} t*={rw['t_star']:.2f} sig={rw['pct_cycle_significant']:5.1f}%  "

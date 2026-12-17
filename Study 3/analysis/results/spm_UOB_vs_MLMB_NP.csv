@@ -1,4 +1,4 @@
-variable,file,n,alpha,t_star,pct_cycle_significant,significant_intervals,clusters,max_mean_diff_MLMB_minus_UOB
+variable,file,n,alpha,t_star,pct_cycle_significant,significant_intervals,clusters,max_abs_mean_diff_vs_minus_UOB
 Pelvis Anterior Tilt,PEX,23,0.00417,4.066,9.9,14-14; 59-67,13-14% p=0.0041; 59-68% p=0.003,2.22
 Pelvis Obliquity,PEY,23,0.00417,4.369,80.2,0-3; 14-55; 63-97,0-3% p=0.0034; 13-55% p=0; 63-97% p=1.9e-13,3.27
 Pelvis Rotation,PEZ,23,0.00417,4.065,0.0,,,3.08
