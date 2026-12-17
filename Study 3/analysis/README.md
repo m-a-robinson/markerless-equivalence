@@ -47,3 +47,14 @@ Push the speed folder and the speed-by-participant × condition summary can be a
 * MLMB-MB P024 left side has strides containing NaN.
 * ML P005 NP has 6 strides in some files and 7 in others.
 * `Text WU 3DOF/` has 5 stray files at the top level (RHX, RHY, RHZ, RKX, RKY) that don't belong to any participant.
+
+## SPM: UOB vs MLMB (`02_spm_UOB_vs_MLMB.py`)
+
+Run `python3 02_spm_UOB_vs_MLMB.py --speed NP` after `01_…`. It needs **spm1d 0.4.x** (`pip install "spm1d<0.5"`; 0.5 changed the API).
+The test is an spm1d paired t-test (MLMB − UOB), two-tailed, with α = 0.05/12 as in the Study 2 paper; paired n = 23.
+The black bar under each panel marks where p < α.
+Outputs are `figures/spm_UOB_vs_MLMB_{R,L}_NP.jpg` and `results/spm_UOB_vs_MLMB_NP.csv` (significant intervals and cluster p-values).
+
+Right side, % of the cycle significant: pelvis rotation and foot progression 0 %; pelvis tilt 10 %; knee varus 11 %; hip adduction 38 %;
+knee flexion 40 %; hip flexion 43 %; hip rotation 50 %; ankle dorsiflexion 52 %; pelvis obliquity 80 %; knee rotation 88 %; ankle inversion 100 %.
+Many differences are small (1–4°) but consistent across participants. They are before QC and confounded by the different UOB/WU vs Theia processing pipelines.
