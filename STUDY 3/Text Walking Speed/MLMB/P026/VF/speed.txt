@@ -1,0 +1,6 @@
+	D:\TheiaPAF (Sylvia3)\Data\KJ_P0269\2025-07-23_Markerless_Comparison\Dynamic 34.c3d	D:\TheiaPAF (Sylvia3)\Data\KJ_P0269\2025-07-23_Markerless_Comparison\Dynamic 36.c3d	D:\TheiaPAF (Sylvia3)\Data\KJ_P0269\2025-07-23_Markerless_Comparison\Dynamic 36.c3d	D:\TheiaPAF (Sylvia3)\Data\KJ_P0269\2025-07-23_Markerless_Comparison\Dynamic 38.c3d
+	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedL
+	METRIC	METRIC	METRIC	METRIC
+	PROCESSED	PROCESSED	PROCESSED	PROCESSED
+ITEM	X	X	X	X
+1	1.73264	1.67480	1.60464	1.73406

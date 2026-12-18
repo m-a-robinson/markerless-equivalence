@@ -1,0 +1,7 @@
+	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 11.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 11.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 12.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 12.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 13.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 13.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 14.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 14.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 15.c3d	D:\TheiaPAF (Sylvia3)\Data\NH_P005\2025-04-10_MarkerlessSession\Gait 15.c3d
+	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL
+	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC
+	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED
+ITEM	X	X	X	X	X	X	X	X	X	X
+1	1.00792	0.98273	0.98876	1.03615	1.05915	1.00838	0.98720	0.98995	1.16639	1.17539
+2						1.02023				

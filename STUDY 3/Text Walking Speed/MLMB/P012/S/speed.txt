@@ -1,0 +1,6 @@
+	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 19.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 19.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 20.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 20.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 21.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 21.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 22.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 22.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 23.c3d	D:\TheiaPAF (Sylvia3)\Data\MA_P012\2025-05-09_Markerless_Comparison\Dynamic 23.c3d
+	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL	StepSpeedR	StepSpeedL
+	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC	METRIC
+	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED	PROCESSED
+ITEM	X	X	X	X	X	X	X	X	X	X
+1	1.10870	1.09101	1.07779	1.07465	1.15200	1.15222	1.11355	1.08289	1.10313	1.11883
