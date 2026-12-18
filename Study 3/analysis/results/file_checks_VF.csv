@@ -1,0 +1,156 @@
+cond,subject,file,issue,value
+UOB,P005,PEX,V3D mean column != mean of exported strides,0.41 deg
+UOB,P005,PEY,V3D mean column != mean of exported strides,0.26 deg
+UOB,P005,PEZ,V3D mean column != mean of exported strides,1.09 deg
+UOB,P005,LFP,V3D mean column != mean of exported strides,0.57 deg
+UOB,P005,RFP,V3D mean column != mean of exported strides,0.45 deg
+UOB,P006,PEX,V3D mean column != mean of exported strides,1.03 deg
+UOB,P006,PEY,V3D mean column != mean of exported strides,1.39 deg
+UOB,P006,PEZ,V3D mean column != mean of exported strides,3.35 deg
+UOB,P006,LFP,V3D mean column != mean of exported strides,2.10 deg
+UOB,P006,RFP,V3D mean column != mean of exported strides,3.01 deg
+UOB,P007,PEX,V3D mean column != mean of exported strides,0.65 deg
+UOB,P007,PEY,V3D mean column != mean of exported strides,0.45 deg
+UOB,P007,PEZ,V3D mean column != mean of exported strides,1.04 deg
+UOB,P007,LFP,V3D mean column != mean of exported strides,0.75 deg
+UOB,P007,RFP,V3D mean column != mean of exported strides,0.73 deg
+UOB,P009,PEX,V3D mean column != mean of exported strides,0.81 deg
+UOB,P009,PEY,V3D mean column != mean of exported strides,1.91 deg
+UOB,P009,PEZ,V3D mean column != mean of exported strides,0.87 deg
+UOB,P009,LFP,V3D mean column != mean of exported strides,0.94 deg
+UOB,P009,RFP,V3D mean column != mean of exported strides,1.72 deg
+UOB,P010,PEX,V3D mean column != mean of exported strides,0.75 deg
+UOB,P010,PEY,V3D mean column != mean of exported strides,0.93 deg
+UOB,P010,PEZ,V3D mean column != mean of exported strides,3.84 deg
+UOB,P010,LFP,V3D mean column != mean of exported strides,1.24 deg
+UOB,P010,RFP,V3D mean column != mean of exported strides,2.38 deg
+UOB,P011,PEX,V3D mean column != mean of exported strides,0.37 deg
+UOB,P011,PEY,V3D mean column != mean of exported strides,0.81 deg
+UOB,P011,PEZ,V3D mean column != mean of exported strides,0.57 deg
+UOB,P011,LFP,V3D mean column != mean of exported strides,1.01 deg
+UOB,P011,RFP,V3D mean column != mean of exported strides,0.92 deg
+UOB,P012,PEX,V3D mean column != mean of exported strides,1.52 deg
+UOB,P012,PEY,V3D mean column != mean of exported strides,0.93 deg
+UOB,P012,PEZ,V3D mean column != mean of exported strides,2.83 deg
+UOB,P012,LFP,V3D mean column != mean of exported strides,4.76 deg
+UOB,P012,RFP,V3D mean column != mean of exported strides,3.15 deg
+UOB,P013,PEX,V3D mean column != mean of exported strides,0.38 deg
+UOB,P013,PEY,V3D mean column != mean of exported strides,0.70 deg
+UOB,P013,PEZ,V3D mean column != mean of exported strides,2.15 deg
+UOB,P013,LFP,V3D mean column != mean of exported strides,1.06 deg
+UOB,P013,RFP,V3D mean column != mean of exported strides,2.57 deg
+UOB,P014,PEX,V3D mean column != mean of exported strides,1.66 deg
+UOB,P014,PEY,V3D mean column != mean of exported strides,1.78 deg
+UOB,P014,PEZ,V3D mean column != mean of exported strides,8.60 deg
+UOB,P014,LFP,V3D mean column != mean of exported strides,2.06 deg
+UOB,P014,RFP,V3D mean column != mean of exported strides,4.46 deg
+UOB,P015,PEX,V3D mean column != mean of exported strides,0.56 deg
+UOB,P015,PEY,V3D mean column != mean of exported strides,1.09 deg
+UOB,P015,PEZ,V3D mean column != mean of exported strides,0.93 deg
+UOB,P015,LFP,V3D mean column != mean of exported strides,1.43 deg
+UOB,P015,RFP,V3D mean column != mean of exported strides,0.55 deg
+UOB,P016,PEX,V3D mean column != mean of exported strides,0.41 deg
+UOB,P016,PEY,V3D mean column != mean of exported strides,0.82 deg
+UOB,P016,PEZ,V3D mean column != mean of exported strides,0.48 deg
+UOB,P016,LFP,V3D mean column != mean of exported strides,1.74 deg
+UOB,P016,RFP,V3D mean column != mean of exported strides,1.34 deg
+UOB,P017,PEX,V3D mean column != mean of exported strides,0.42 deg
+UOB,P017,PEY,V3D mean column != mean of exported strides,0.53 deg
+UOB,P017,PEZ,V3D mean column != mean of exported strides,1.49 deg
+UOB,P017,LFP,V3D mean column != mean of exported strides,1.34 deg
+UOB,P017,RFP,V3D mean column != mean of exported strides,0.77 deg
+UOB,P018,PEX,V3D mean column != mean of exported strides,0.77 deg
+UOB,P018,PEY,V3D mean column != mean of exported strides,0.81 deg
+UOB,P018,PEZ,V3D mean column != mean of exported strides,0.93 deg
+UOB,P018,LFP,V3D mean column != mean of exported strides,1.86 deg
+UOB,P018,RFP,V3D mean column != mean of exported strides,0.92 deg
+UOB,P022,PEX,V3D mean column != mean of exported strides,0.57 deg
+UOB,P022,PEY,V3D mean column != mean of exported strides,1.45 deg
+UOB,P022,PEZ,V3D mean column != mean of exported strides,1.45 deg
+UOB,P022,LFP,V3D mean column != mean of exported strides,1.76 deg
+UOB,P022,RFP,V3D mean column != mean of exported strides,1.62 deg
+UOB,P023,PEX,V3D mean column != mean of exported strides,0.93 deg
+UOB,P023,PEY,V3D mean column != mean of exported strides,1.19 deg
+UOB,P023,PEZ,V3D mean column != mean of exported strides,2.72 deg
+UOB,P023,LFP,V3D mean column != mean of exported strides,4.16 deg
+UOB,P023,RFP,V3D mean column != mean of exported strides,3.66 deg
+UOB,P025,PEX,V3D mean column != mean of exported strides,0.45 deg
+UOB,P025,PEY,V3D mean column != mean of exported strides,0.54 deg
+UOB,P025,PEZ,V3D mean column != mean of exported strides,0.91 deg
+UOB,P025,LFP,V3D mean column != mean of exported strides,1.35 deg
+UOB,P025,RFP,V3D mean column != mean of exported strides,1.09 deg
+UOB,P026,PEX,V3D mean column != mean of exported strides,0.64 deg
+UOB,P026,PEY,V3D mean column != mean of exported strides,1.33 deg
+UOB,P026,PEZ,V3D mean column != mean of exported strides,2.90 deg
+UOB,P026,LFP,V3D mean column != mean of exported strides,1.73 deg
+UOB,P026,RFP,V3D mean column != mean of exported strides,3.44 deg
+UOB,P028,PEX,V3D mean column != mean of exported strides,7.69 deg
+UOB,P028,PEY,V3D mean column != mean of exported strides,3.47 deg
+UOB,P028,PEZ,V3D mean column != mean of exported strides,8.45 deg
+UOB,P028,LFP,V3D mean column != mean of exported strides,9.85 deg
+UOB,P028,RFP,V3D mean column != mean of exported strides,10.17 deg
+UOB,P029,PEX,V3D mean column != mean of exported strides,0.90 deg
+UOB,P029,PEY,V3D mean column != mean of exported strides,1.63 deg
+UOB,P029,PEZ,V3D mean column != mean of exported strides,2.56 deg
+UOB,P029,LFP,V3D mean column != mean of exported strides,2.97 deg
+UOB,P029,RFP,V3D mean column != mean of exported strides,2.54 deg
+WU,P008,PEX,V3D mean column != mean of exported strides,0.15 deg
+WU,P008,PEY,V3D mean column != mean of exported strides,0.21 deg
+WU,P008,PEZ,V3D mean column != mean of exported strides,0.30 deg
+WU,P008,RFP,V3D mean column != mean of exported strides,0.43 deg
+WU,P011,PEX,V3D mean column != mean of exported strides,0.46 deg
+WU,P011,PEY,V3D mean column != mean of exported strides,0.25 deg
+WU,P011,PEZ,V3D mean column != mean of exported strides,0.51 deg
+WU,P011,LFP,V3D mean column != mean of exported strides,0.77 deg
+WU,P011,RFP,V3D mean column != mean of exported strides,0.39 deg
+WU,P013,PEX,V3D mean column != mean of exported strides,0.17 deg
+WU,P013,PEY,V3D mean column != mean of exported strides,0.14 deg
+WU,P013,PEZ,V3D mean column != mean of exported strides,0.36 deg
+WU,P013,LFP,V3D mean column != mean of exported strides,0.54 deg
+WU,P013,RFP,V3D mean column != mean of exported strides,0.24 deg
+WU,P022,PEX,V3D mean column != mean of exported strides,0.10 deg
+WU,P022,PEY,V3D mean column != mean of exported strides,0.09 deg
+WU,P022,PEZ,V3D mean column != mean of exported strides,0.17 deg
+WU,P022,LFP,V3D mean column != mean of exported strides,0.26 deg
+WU,P022,RFP,V3D mean column != mean of exported strides,0.18 deg
+WU,P029,PEX,V3D mean column != mean of exported strides,0.45 deg
+WU,P029,PEY,V3D mean column != mean of exported strides,0.38 deg
+WU,P029,PEZ,V3D mean column != mean of exported strides,0.82 deg
+WU,P029,LFP,V3D mean column != mean of exported strides,1.06 deg
+WU,P029,RFP,V3D mean column != mean of exported strides,0.77 deg
+MLMB-MB,P013,PEX,V3D mean column != mean of exported strides,1.01 deg
+MLMB-MB,P013,PEY,V3D mean column != mean of exported strides,1.73 deg
+MLMB-MB,P013,PEZ,V3D mean column != mean of exported strides,1.32 deg
+MLMB-MB,P013,LHX,V3D mean column != mean of exported strides,1.20 deg
+MLMB-MB,P013,LHY,V3D mean column != mean of exported strides,1.90 deg
+MLMB-MB,P013,LHZ,V3D mean column != mean of exported strides,2.04 deg
+MLMB-MB,P013,LKX,V3D mean column != mean of exported strides,2.04 deg
+MLMB-MB,P013,LKY,V3D mean column != mean of exported strides,0.85 deg
+MLMB-MB,P013,LKZ,V3D mean column != mean of exported strides,1.27 deg
+MLMB-MB,P013,LAX,V3D mean column != mean of exported strides,4.23 deg
+MLMB-MB,P013,LAY,V3D mean column != mean of exported strides,6.30 deg
+MLMB-MB,P013,LAZ,V3D mean column != mean of exported strides,1.44 deg
+MLMB-MB,P013,LFP,V3D mean column != mean of exported strides,5.76 deg
+MLMB-MB,P013,RHX,V3D mean column != mean of exported strides,1.21 deg
+MLMB-MB,P013,RHY,V3D mean column != mean of exported strides,2.77 deg
+MLMB-MB,P013,RHZ,V3D mean column != mean of exported strides,4.34 deg
+MLMB-MB,P013,RKX,V3D mean column != mean of exported strides,1.17 deg
+MLMB-MB,P013,RKY,V3D mean column != mean of exported strides,1.05 deg
+MLMB-MB,P013,RKZ,V3D mean column != mean of exported strides,2.19 deg
+MLMB-MB,P013,RAX,V3D mean column != mean of exported strides,4.14 deg
+MLMB-MB,P013,RAY,V3D mean column != mean of exported strides,4.20 deg
+MLMB-MB,P013,RAZ,V3D mean column != mean of exported strides,1.34 deg
+MLMB-MB,P013,RFP,V3D mean column != mean of exported strides,2.92 deg
+MLMB-MB,P015,LHX,strides containing NaN,4
+MLMB-MB,P015,LHY,strides containing NaN,4
+MLMB-MB,P015,LHZ,strides containing NaN,4
+MLMB-MB,P015,LKX,strides containing NaN,4
+MLMB-MB,P015,LKY,strides containing NaN,4
+MLMB-MB,P015,LKZ,strides containing NaN,4
+MLMB-MB,P015,LAX,strides containing NaN,4
+MLMB-MB,P015,LAY,strides containing NaN,4
+MLMB-MB,P015,LAZ,strides containing NaN,4
+MLMB-MB,P015,RAX,strides containing NaN,1
+MLMB-MB,P015,RAY,strides containing NaN,1
+MLMB-MB,P015,RAZ,strides containing NaN,1
+MLMB-MB,P015,RFP,strides containing NaN,1

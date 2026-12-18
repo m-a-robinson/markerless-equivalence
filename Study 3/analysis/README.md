@@ -123,3 +123,15 @@ The constant offsets (knee rotation, ankle inversion, MLMB pelvis obliquity) rem
 The slope b1 is significant in almost no region (≤ 9 % of the cycle). Between-participant speed differences span only about ±0.15 m/s, so the covariate is weakly estimated.
 Some of the reduction in significance therefore comes from lost power (extrapolating to Δv = 0) rather than from an estimated speed effect.
 The within-participant speed blocks (VS–VF) give a much better-estimated speed–kinematics relationship for a curve-correction approach.
+
+## Speed-block overview (`05_speed_blocks_overview.py`)
+
+`figures/speed_blocks_{ML,MLMB}_{R,L}.jpg` show the group mean of each observed speed block (VS, S, N, NP, F, VF).
+Blocks are shaded light → dark by measured speed, with NP dashed, against UOB mean ± 1 SD. The participants are the same in every line (ML n = 24, MLMB n = 23).
+The `ALL` folder pools the six blocks, so it isn't shown separately.
+This needs `participant_means_<block>.npz` for every block (`01_kinematics_first_view.py --speed <block>`).
+
+How the overview splits the UOB vs observed differences:
+* **They scale with speed**, and UOB falls inside the speed family: knee flexion in loading response, hip flexion around initial contact and at hip extension, and the timing of ankle push-off.
+* **UOB sits outside every speed block**, so the difference isn't speed: knee rotation (about 3–4°), ankle dorsiflexion in late swing, and pelvis tilt (about 2°).
+  For MLMB only, this also covers pelvis obliquity and hip adduction in swing, and ankle inversion. These point to processing, model or marker-wearing effects rather than walking speed.
