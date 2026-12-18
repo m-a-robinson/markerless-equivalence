@@ -63,3 +63,32 @@ UOB vs ML (paired n = 24; P026 is included because it has ML data), right side, 
 knee flexion 7 %; knee varus 20 %; pelvis obliquity 30 %; hip rotation 38 %; ankle dorsiflexion 46 %; pelvis tilt 50 %; hip flexion 58 %;
 ankle inversion 98 %; knee rotation 100 %.
 Compared with UOB vs MLMB, ML is closer to UOB in hip adduction, knee flexion and pelvis obliquity. Wearing markers may itself change those.
+
+## Walking speed (`03_walking_speed.py`)
+
+Data are in `STUDY 3/Text Walking Speed/` (note the capitalised folder name). The data are Visual3D `StepSpeedR/L` values, one value per step, in m/s.
+Steps appear more than once in the export (overlapping or duplicated gait cycles), so each step is counted once per trial and side.
+Participant speed is the mean of their unique steps, with L and R pooled. The comparison uses the 24 participants with all four conditions (P020 has no UOB/WU).
+
+| Condition | Speed (m/s), mean ± SD |
+|---|---|
+| UOB | 1.34 ± 0.15 |
+| WU | 1.22 ± 0.18 |
+| ML NP | 1.43 ± 0.19 |
+| MLMB NP | 1.48 ± 0.18 |
+
+The repeated-measures ANOVA gives F(3,69) = 36.6, p < 0.001, partial η² = 0.61.
+
+Paired differences (95 % CI, Holm-corrected p):
+
+* ML − UOB +0.10 m/s [0.04, 0.15] (+7 %), p = 0.003; 17/24 participants faster when observed.
+* MLMB − UOB +0.14 m/s [0.08, 0.21] (+11 %), p < 0.001; 20/24 participants faster.
+* WU − UOB −0.12 m/s [−0.18, −0.05] (−9 %), p = 0.003. The warm-up is slower than unobserved gait.
+* MLMB − ML +0.05 m/s [0.00, 0.09], p = 0.06. This is the only pair equivalent within ±0.10 m/s (TOST).
+
+None of the observed vs unobserved pairs is equivalent at ±0.05 or ±0.10 m/s, so **unobserved walking is not the same speed as observed walking.**
+Participants walked faster at the observed preferred pace.
+Among the observed speed blocks, ML N (1.39 m/s) and NP (1.43 m/s) are closest to UOB on average. Per participant, the block closest to their own UOB speed varies (ML: N for 10, NP 5, S 5, VS 3, VF 1).
+Speed is therefore a likely contributor to the UOB vs ML/MLMB kinematic differences (for example, more hip flexion at initial contact). Speed-matched trials or speed as a covariate should be considered.
+
+Outputs: `results/speed_by_participant.csv` (and `_wide.csv`), `speed_summary.csv`, `speed_paired_tests.csv`, `speed_steps.csv`, and `figures/walking_speed.jpg`.
