@@ -92,3 +92,34 @@ Among the observed speed blocks, ML N (1.39 m/s) and NP (1.43 m/s) are closest t
 Speed is therefore a likely contributor to the UOB vs ML/MLMB kinematic differences (for example, more hip flexion at initial contact). Speed-matched trials or speed as a covariate should be considered.
 
 Outputs: `results/speed_by_participant.csv` (and `_wide.csv`), `speed_summary.csv`, `speed_paired_tests.csv`, `speed_steps.csv`, and `figures/walking_speed.jpg`.
+
+## Speed-adjusted SPM (`04_spm_speed_ancova.py --vs MLMB|ML`)
+
+spm1d 0.5.1 has `spm1d.stats.ancova`, but it is a one-way **between-groups** ANCOVA. The 0.5 `formula()` interface refuses covariates when `subject=` is given, so neither handles this paired design.
+With two conditions the within-subject ANCOVA is a regression of each participant's difference curve on their speed difference:
+`d_i(q) = obs_i(q) − UOB_i(q) = b0(q) + b1(q)·Δv_i`, where `Δv_i = speed_obs − speed_UOB` (NP block).
+b0 is the observed − unobserved difference **at equal speed**; b1 is the change per m/s.
+Both are tested with `spm1d.stats.glm` (works in 0.4.x), two-tailed, α = 0.05/12. The figures show the unadjusted paired t bar (black) above the speed-adjusted bar (purple).
+
+% of the cycle significant, right side (paired t → speed-adjusted):
+
+| Variable | UOB vs MLMB | UOB vs ML |
+|---|---|---|
+| Pelvis tilt | 10 → 5 | 50 → 36 |
+| Pelvis obliquity | 80 → 80 | 30 → 16 |
+| Pelvis rotation | 0 → 16 | 0 → 0 |
+| Hip flexion | 43 → 13 | 58 → 28 |
+| Hip adduction | 38 → 30 | 0 → 0 |
+| Hip rotation | 50 → 28 | 38 → 38 |
+| Knee flexion | 40 → 17 | 7 → 7 |
+| Knee varus | 11 → 0 | 20 → 0 |
+| Knee rotation | 88 → 75 | 100 → 100 |
+| Ankle dorsiflexion | 52 → 31 | 46 → 26 |
+| Ankle inversion | 100 → 100 | 98 → 65 |
+| Foot progression | 0 → 0 | 0 → 0 |
+
+Adjusting for speed removes roughly half to two thirds of the hip flexion, knee flexion and ankle dorsiflexion differences, and all of the knee varus differences.
+The constant offsets (knee rotation, ankle inversion, MLMB pelvis obliquity) remain, which is consistent with a processing or model difference rather than speed.
+The slope b1 is significant in almost no region (≤ 9 % of the cycle). Between-participant speed differences span only about ±0.15 m/s, so the covariate is weakly estimated.
+Some of the reduction in significance therefore comes from lost power (extrapolating to Δv = 0) rather than from an estimated speed effect.
+The within-participant speed blocks (VS–VF) give a much better-estimated speed–kinematics relationship for a curve-correction approach.
