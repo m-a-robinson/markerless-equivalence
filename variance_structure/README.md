@@ -26,3 +26,4 @@ python variance_structure.py      # ~5 min; writes results/ and figures/
 ## Study 3 speed analyses
 
 `study3_speed.py` reads the Study 3 ML/MB text exports (`../Study 3/Text MLMB Dec25`) and step speeds (`../STUDY 3/Text Walking Speed/MLMB`) for five walking speeds with markers left in place. It tests whether ML follows a real within-person change (speed gain) as fully as MB, splits the ML−MB difference into static/speed-dependent/residual parts, and tracks timing shifts and variance components across speeds (~3 min; no spm1d needed). Results and interpretation: [`STUDY3_SPEED.md`](STUDY3_SPEED.md).
+`study3_change_equivalence.py` compares equivalence of absolute values with equivalence of within-person change (VF−VS etc.), using the Study 2 spm1d method (needs spm1d 0.4.x); results in `STUDY3_SPEED.md` (T5).

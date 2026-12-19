@@ -199,3 +199,52 @@ the slope of the ML curve regressed on the MB curve through the origin.
 - Linear speed effects only; feature windows were fixed a priori (see `features()`).
 - Bootstrap CIs resample participants. Ratios are unstable where the MB speed slope is near 0
   (KneeFlex ROM, KneeVar ROM, FootProg mean; omitted from Fig B).
+
+## T5. Equivalence of absolute values vs within-person change (H9)
+
+Script: `study3_change_equivalence.py`. Table: `T5_change_score_equivalence.csv`. Figures: `figF_change_vs_absolute_equivalence.png`, `figG_change_equivalence_curves.png`.
+
+**Method**
+- Per participant and block: the stride-mean waveform for each system, requiring ≥2 clean strides.
+- **Absolute:** ML vs MB person means within a block.
+- **Change:** ML change vs MB change between blocks. VF−VS is the primary contrast (n = 23, mean speed change ≈ 0.77 m/s).
+- Same method as the Study 2 manuscript: spm1d paired 90% CI (RFT), equivalent where the CI lies inside the bound.
+- **Check:** absolute equivalence in the NP block reproduces Study 2 Table 1 exactly.
+
+**The MDC bound is too lenient for change scores.** The MB speed change exceeds the MDC in only 0–31% of the cycle. So "equivalent within ±MDC" is close to automatic wherever little changes. Fixed bounds of ±2° and ±1° are also reported.
+
+| Variable | absolute NP ±MDC | change VF−VS ±MDC | absolute NP ±2° | change VF−VS ±2° | change ±1° | SD of diff, abs → change (°) | r of individual changes |
+|---|---|---|---|---|---|---|---|
+| Pelvic tilt | 49 | 100 | 0 | 88 | 0 | 5.5 → 1.9 | 0.81 |
+| Pelvic obliquity | 31 | 85 | 31 | 89 | 34 | 1.7 → 1.4 | 0.75 |
+| Pelvic rotation | 92 | 100 | 5 | 30 | 2 | 2.9 → 1.8 | 0.79 |
+| Hip flexion | 69 | 100 | 0 | 34 | 0 | 6.0 → 2.7 | 0.98 |
+| Hip adduction | 18 | 100 | 5 | 77 | 6 | 2.9 → 1.8 | 0.78 |
+| Hip rotation | 59 | 100 | 0 | 0 | 0 | 7.4 → 3.8 | 0.64 |
+| Knee flexion | 91 | 100 | 21 | 50 | 10 | 2.9 → 1.6 | 0.94 |
+| Knee varus | 56 | 100 | 19 | 59 | 14 | 3.7 → 2.0 | 0.68 |
+| Foot progression | 0 | 88 | 0 | 84 | 49 | 2.9 → 5.0 | 0.21 |
+| Ankle dorsiflexion | 63 | 94 | 0 | 63 | 25 | 2.3 → 1.9 | 0.77 |
+| Ankle inversion | 8 | 85 | 0 | 69 | 28 | 4.9 → 5.2 | 0.23 |
+| Ankle rotation | 3 | 81 | 0 | 0 | 0 | 6.1 → 5.1 | 0.67 |
+
+*Values are % of the gait cycle equivalent. "r of individual changes" is the cycle-mean correlation of ΔML with ΔMB across participants.*
+
+**Findings**
+
+1. **The static offset cancels in change scores, so H9 is supported.**
+   - At ±2°, agreement on change is far better than on absolute values. Pelvic tilt goes from 0 to 88% of the cycle, foot progression 0 to 84%, ankle dorsiflexion 0 to 63%, hip adduction 5 to 77%, and hip flexion 0 to 34%.
+   - The between-person SD of the ML−MB difference roughly halves for the pelvis, hip and knee (e.g. hip flexion 6.0° → 2.7°).
+   - This follows directly from T1: most of the disagreement is a fixed per-person offset.
+2. **Where agreement on change still fails, it is in specific phases, each with a known cause.**
+   - **Hip flexion around 40–60% GC:** ML shows a larger increase in peak extension (λ_w 1.39, T2).
+   - **Knee flexion in swing (60–90%) and ankle at push-off (55–70%):** the ML–MB timing shift grows with speed (T3), so a timing difference becomes a difference in change.
+   - **Foot progression, ankle inversion and ankle rotation around toe-off (60–70%):** MB's speed-dependent spike (T2) drives a very wide CI.
+3. **Equivalent mean change ≠ agreement on individuals.**
+   - Hip rotation and ankle rotation are never equivalent at ±2° (individual-change SD of differences 3.8° and 5.1°).
+   - They "pass" at ±MDC only because neither system changes much.
+   - The correlation of individual changes is 0.94–0.98 for hip and knee flexion, but 0.21–0.23 for foot progression and ankle inversion.
+4. **Practical message:**
+   - For sagittal and pelvic within-person designs, ML and MB agree on change much better than on absolute values. Remaining differences are concentrated in timing-sensitive phases, so aligning events (common force-plate events) should improve agreement further.
+   - The equivalence bound for change must be set against the size of change that matters, not the between-session MDC.
+   - Out of plane (hip and ankle rotation, ankle inversion), ML and MB do not agree on individual change.

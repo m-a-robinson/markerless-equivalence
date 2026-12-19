@@ -246,6 +246,17 @@ Excess kurtosis of MB stride deviations (all data) reaches 16–51 at the ankle,
 * Both systems' stride SDs rise at the fastest speed.
 * The R1 level-dependence holds at every speed.
 
+**(e) Equivalence of change vs absolute values (H9).** Change VF−VS vs absolute values in the NP block, using the Study 2 method (`study3_change_equivalence.py`; table in `STUDY3_SPEED.md` T5).
+* The MB change exceeds the MDC in only 0–31% of the cycle, so ±MDC is a lenient bound for change. Fixed ±2° and ±1° bounds are also reported.
+* **At ±2°:**
+  * Change agreement is far better than absolute agreement: pelvic tilt 0 → 88% of cycle, foot progression 0 → 84%, hip adduction 5 → 77%, ankle dorsiflexion 0 → 63%, hip flexion 0 → 34%.
+  * The SD of the individual ML−MB difference roughly halves (hip flexion 6.0° → 2.7°).
+* **Remaining non-equivalence sits in specific phases:**
+  * hip extension (ML change larger);
+  * knee swing and ankle push-off (the timing shift grows with speed);
+  * toe-off in the foot and ankle (MB spike).
+* **Hip and ankle rotation are never equivalent at ±2°.** Individual changes agree poorly for foot progression and ankle inversion (r ≈ 0.2), versus 0.94–0.98 for hip and knee flexion.
+
 ### 3.10 What the existing data answer, and what remains open
 
 | # | Question | Level | Data | Status |
@@ -258,7 +269,7 @@ Excess kurtosis of MB stride deviations (all data) reaches 16–51 at the ankle,
 | Q6 | Do the systems share stride-to-stride variability? | within, stride | S2, S3 | **Answered descriptively.** Shared in the sagittal plane, pelvic rotation and foot progression; not in hip rotation, knee varus or ankle inversion; stable across speed. **Which is real is open** (H6). |
 | Q7 | Do the error distributions differ in shape? | stride | S2, S3 | **Answered: yes.** MB is heavy-tailed (11 vs 0; 37 vs 1 gross-error strides). Whether this comes from the marker set or the model is open (CGM reprocessing). |
 | Q8 | How much of the sagittal bias is timing? | within | S2, S3 | **Largely answered:** about 90% of the knee bias shape, and it grows with speed. Open: constant time delay vs phase, and which event source is right (H8). |
-| Q9 | Does agreement depend on variance structure? | all | S2 (R6) | **Answered for absolute agreement.** Equivalence of within-person *change* is not yet tested but is possible with S3 now (H9). |
+| Q9 | Does agreement depend on variance structure? | all | S2 (R6), S3 (R7e) | **Answered.** The static offset cancels in change scores: agreement on within-person change is much better than on absolute values (sagittal and pelvis). Residual disagreement is timing-driven or out of plane. |
 | Q10 | Does ML's reliance on the template rise as image evidence weakens, or depend on task? | all | — | **Open.** Camera-subset reprocessing, the Study 1 clothing data, new tasks (H7, H10). |
 | Q11 | Absolute scale against the truth | all | — | **Open.** Every gain is relative to MB. Needs a third instrument. |
 
@@ -307,7 +318,7 @@ Each hypothesis is stated so the two mechanisms (random variation vs template sh
 | | Hypothesis | Test and data | Status |
 |---|---|---|---|
 | **H8 Timing** | A material share of sagittal ML−MB bias and stride disagreement is event timing, and it grows with angular velocity | Shift vs speed (**done**: −0.80 %GC per m/s); stride durations to express it in ms; reprocess with force-plate events common to both systems | Supported; mechanism open |
-| **H9 Consequence by level** | Absolute agreement fails mainly because of the static offset. Agreement on **within-person change** is much better in the sagittal plane | Equivalence/LoA of change scores (e.g. VF − VS) vs absolute values; variance-structure predictors of % equivalence across variables and tasks | Absolute part done (R6); change-score test possible now with S3 |
+| **H9 Consequence by level** | Absolute agreement fails mainly because of the static offset. Agreement on **within-person change** is much better in the sagittal plane | Equivalence/LoA of change scores (e.g. VF − VS) vs absolute values; variance-structure predictors of % equivalence across variables and tasks | **Supported** for sagittal and pelvis (R7e); not for hip/ankle rotation. Set change bounds by meaningful change, not the MDC |
 | **H10 Task dependence** | Template effects grow for postures far from the walking template (squat, cutting); timing effects grow with velocity (running) | Task × system interaction on each component | Open; new tasks |
 
 ---
