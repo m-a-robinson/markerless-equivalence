@@ -1,0 +1,13 @@
+variable,speed_response_RMS_MB,speed_response_RMS_ML,gain_w,gain_w_lo,gain_w_hi,shape_r,SDratio_between
+Pelvis Anterior Tilt,2.646,1.902,0.705,0.554,0.886,0.813,0.354
+Pelvis Obliquity,1.314,0.826,0.530,0.379,0.674,0.851,0.960
+Pelvis Rotation,3.662,2.320,0.561,0.454,0.673,0.886,0.711
+Hip Flexion,6.733,6.818,0.976,0.904,1.043,0.961,0.528
+Hip Adduction,2.347,2.075,0.818,0.684,0.932,0.900,0.664
+Hip Rotation,1.564,0.858,-0.098,-0.380,0.168,0.026,0.253
+Knee Flexion,6.075,7.111,1.122,1.066,1.188,0.950,0.904
+Knee Varus,1.135,0.563,0.045,-0.199,0.244,-0.019,0.597
+Foot Progression,1.951,1.386,0.603,0.285,1.040,0.919,0.574
+Ankle Dorsiflexion,6.809,6.437,0.903,0.846,0.967,0.956,0.820
+Ankle Inversion,4.119,0.976,-0.016,-0.051,0.042,-0.317,0.264
+Ankle Rotation,2.417,1.600,0.503,0.203,0.615,0.764,0.435

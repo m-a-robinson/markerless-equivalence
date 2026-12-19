@@ -22,3 +22,7 @@ python variance_structure.py      # ~5 min; writes results/ and figures/
 ## Simulation
 
 `simulate_systems.py` measures one simulated ground-truth movement with a direct-kinematics (marker-based) pipeline and an inverse-kinematics (markerless-like) pipeline, then applies the same statistics. See [`SIMULATION.md`](SIMULATION.md).
+
+## Study 3 speed analyses
+
+`study3_speed.py` reads the Study 3 ML/MB text exports (`../Study 3/Text MLMB Dec25`) and step speeds (`../STUDY 3/Text Walking Speed/MLMB`) for five walking speeds with markers left in place. It tests whether ML follows a real within-person change (speed gain) as fully as MB, splits the ML−MB difference into static/speed-dependent/residual parts, and tracks timing shifts and variance components across speeds (~3 min; no spm1d needed). Results and interpretation: [`STUDY3_SPEED.md`](STUDY3_SPEED.md).
