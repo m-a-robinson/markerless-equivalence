@@ -1,6 +1,10 @@
 # The structure of variance in markerless and marker-based gait kinematics
 
-**Draft study outline and preliminary results.** These are exploratory analyses of the Study 2 simultaneous ML/MB data set (n = 24, 8 strides each).
+**Draft study outline and preliminary results.** These are exploratory analyses of two simultaneous ML/MB data sets:
+* **Study 2:** n = 24, 8 strides each, normal pace.
+* **Study 3:** the same participants and session (Study 2 is its normal-pace block), at five walking speeds with markers left in place; 719 paired strides.
+
+**Summary so far:** *ML and MB largely agree on how a person's movement changes, but disagree on where each person's movement sits.*
 
 *Working title:* **Not a scaled copy: the structure of variance in markerless and marker-based kinematics, and why it determines agreement between systems.**
 
@@ -39,9 +43,25 @@ The two systems recorded **the same strides at the same time**. Their cross-cova
 
 **Scalar-scaling null hypothesis (H₀-scale):** σ_ML/σ_MB = c, the same at the between-subject and stride levels, at every node and for the shared component, with an identical covariance shape. The preliminary results test parts of this directly.
 
+**Extended model with a within-person condition (Study 3: walking speed *c*).** Each system's error splits into four parts:
+
+  Y_sick(t) = T_ick(t) + o_si(t) + (g_s − 1)·ΔT_ic(t) + ε_sick(t), timing aside
+
+* **T** is the true angle. **ΔT_ic** is the real within-person change caused by the condition.
+* **o_si** is a person-specific offset: MB marker placement, or the ML template / segment definition.
+* **g_s** is the system's gain for real within-person change. The ML:MB ratio of gains is **λ_w**.
+* **ε** is the stride-level error.
+
+The two candidate mechanisms for ML's lower variance make different predictions:
+
+* **Random variation:** ML = T + e. It adds variance, keeps the scale (λ = 1) and averages out.
+* **Template shrinkage:** ML = μ + λ(T − μ) + e, with λ < 1. It removes variance and reduces the scale, and its error is systematic and repeatable.
+  * **Proportional shrinkage** acts on the whole signal: λ_w ≈ λ_between < 1.
+  * **Template blindness** affects only the static, person-specific component (individual bony alignment): λ_w ≈ 1 while the between-person ratio is < 1. In a single session, this is indistinguishable from MB placement error inflating MB.
+
 ---
 
-## 3. Preliminary results (Study 2, existing data)
+## 3. Preliminary results (Studies 2 and 3, existing data)
 
 **Code:** `variance_structure/variance_structure.py`. It reproduces the manuscript's Table 1 equivalence percentages exactly from the `.mat` file. **Primary analysis:** gross-error strides were removed (the exclusions come from the shared `python_analysis/outlier_selection.csv`, which reproduces the fixed rule of §3.1 exactly; `--exclusions detect` re-derives them), leaving 23 participants and 180 strides. **Sensitivity analysis:** all data, as in the manuscript. Results are in `results/primary_clean/` and `results/sensitivity_all/`, figures in `figures/`. 95% CIs come from a participant-cluster bootstrap (1,000 resamples). All results are exploratory and are not corrected for 12 variables; they are intended to generate hypotheses and to inform planning.
 
@@ -84,7 +104,7 @@ Excess kurtosis of MB stride deviations (all data) reaches 16–51 at the ankle,
   * Pelvic tilt and hip rotation show the most extreme compression: ML between-subject SD is 36% and 24% of MB's.
   * The lower ML "variability" in the manuscript's Fig. 3 (grand mean ± SD across participants) is therefore mostly **between-subject compression**. It does not show smoothing of stride-to-stride variation. This bears directly on the current Discussion sentence suggesting that ML smoothing "may reduce sensitivity to genuine stride-to-stride variation". For the sagittal hip and knee, the data do not support that sentence.
 * **Within a level, the ratio also changes across the gait cycle** (flat-ratio test p ≤ 0.007 for 9 of 12 variables). The clearest case is ankle inversion: the ratio drops to about ⅛ at 65–75% GC (MB swing artefact) and is about 1 during stance.
-* What this cannot yet say: whether MB between-subject variance is **inflated** (marker placement, soft-tissue thickness) or ML's is **shrunk** (template or prior, scaling). One session cannot separate the two; this is the central question for the new data (§5).
+* What this cannot yet say: whether MB between-subject variance is **inflated** (marker placement, soft-tissue thickness) or ML's is **shrunk** (template or prior, scaling). One session cannot separate the two; this is the central question for the new data (§5). The Study 3 speed data (§3.9) rule out proportional shrinkage of the sagittal signal, but not template blindness vs placement error.
 
 ### 3.3 R2: how much of each system's variance is shared
 
@@ -184,41 +204,140 @@ Excess kurtosis of MB stride deviations (all data) reaches 16–51 at the ankle,
   5. MDC bounds come from a different ML session/clothing study, and no MB MDC was measured on the same participants.
   6. Healthy young adults only, overground walking only.
 
+### 3.9 R7: Study 3, five walking speeds with markers left in place
+
+*Code: `study3_speed.py`. Full results: `STUDY3_SPEED.md`, `results/study3_speed/`, `figures/study3_speed/`.*
+
+**Data:** 24 participants at five speeds (block means VS 1.08, S 1.24, N/NP 1.46–1.47, F 1.63, VF 1.84 m/s); 770 paired strides. The same gross-error rule, applied within each participant × block, removed 51 strides (37 MB-only, 1 ML-only, 11 flagged in both; the both-flagged ones are probably real unusual strides). **Walking speed is an independent, real within-person change**, so each system's gain can be estimated without treating either system as the truth.
+
+**(a) The ML–MB difference is a stable, person-specific offset.**
+* 89–98% of the mean-square difference is the person's static offset.
+* ≤3.5% is a person × speed effect; the rest is stride residual.
+* The offset is reproducible across speed blocks (ICC 0.88–0.98).
+* So the disagreement is systematic. It is not noise that averaging would remove.
+
+**(b) Within-person speed gain differs from the between-person ratio.**
+
+| Variable | within-person gain ML/MB [95% CI] | between-person SD ratio |
+|---|---|---|
+| Hip flexion | 0.98 [0.90, 1.04] | 0.53 |
+| Knee flexion | 1.12 [1.07, 1.19] | 0.90 |
+| Ankle dorsiflexion | 0.90 [0.85, 0.97] | 0.82 |
+| Pelvic tilt | 0.70 [0.55, 0.89] | 0.35 |
+| Pelvic obliquity / rotation | 0.53 / 0.56 | 0.96 / 0.71 |
+| Hip adduction | 0.82 [0.68, 0.93] | 0.66 |
+| Hip rotation | −0.10 [−0.38, 0.17] | 0.25 |
+| Knee varus | 0.05 [−0.20, 0.24] | 0.60 |
+| Ankle inversion | −0.02 [−0.05, 0.04] | 0.26 |
+
+*Gain: ML within-person speed-response curve regressed on MB's through the origin. Between-person ratio: normal pace.*
+
+* **Sagittal plane:** ML follows real within-person change in full, including each person's own response (r of individual speed slopes 0.91–0.98 for hip and knee ROM). Yet it still compresses between-person differences.
+  * Hip flexion: gain 0.98 vs between-person ratio 0.53.
+  * Hip peak extension: λ_w 1.39 vs between-person 0.56.
+  * **Proportional shrinkage is rejected here.** The compression is confined to the static component.
+* **Pelvis and hip adduction:** ML passes about half of MB's speed response (0.4–0.8), and individual responses barely agree (r 0.09–0.51).
+* **Hip rotation, knee varus and ankle inversion:** ML shows no speed response, while MB does. MB's ankle inversion response is a 16°/(m/s) peak near toe-off. This is either ML insensitivity or MB artefact that grows with speed, and these data cannot tell which.
+
+**(c) Timing.** ML waveforms run 1.28 ± 0.69% GC earlier at the knee (1.89% at the hip). The shift grows with speed (−0.95% at VS to −1.63% at VF; −0.80 %GC per m/s [−1.08, −0.53]). Within each block it explains 89–95% of the knee-flexion bias shape.
+
+**(d) Variance by speed.**
+* Stride SD ratios, shared stride correlations and between-person SD ratios are flat across speed. Foot progression's between-person ratio drifts from 0.66 to 0.48.
+* Both systems' stride SDs rise at the fastest speed.
+* The R1 level-dependence holds at every speed.
+
+### 3.10 What the existing data answer, and what remains open
+
+| # | Question | Level | Data | Status |
+|---|---|---|---|---|
+| Q1 | Is ML variance a scaled copy of MB variance? | all | S2 (R1), S3 (R7) | **Answered: no.** Level-dependent ratios; within-person gain ≠ between-person ratio. |
+| Q2 | Does ML shrink the whole movement signal toward a template? | within, change | S3 | **Answered for sagittal hip/knee/ankle: no** (gain 0.90–1.12). Open for pelvis, frontal and transverse. |
+| Q3 | Is the ML–MB difference random or systematic? | between | S3 | **Answered: systematic.** Static per-person offset, ICC 0.88–0.98 across speeds. |
+| Q4 | Whose between-person differences are real: MB placement inflation or ML template blindness? | between | — | **Open.** Both are constant within a session, so speed cannot separate them. Needs marker re-application and anatomy (H2, H3). |
+| Q5 | Does ML detect real within-person change out of plane? | within, change | S3 | **Open.** Gain ≈ 0 could be ML insensitivity or MB artefact. Needs a known out-of-plane manipulation, a third instrument, or simulation (H4, H5). |
+| Q6 | Do the systems share stride-to-stride variability? | within, stride | S2, S3 | **Answered descriptively.** Shared in the sagittal plane, pelvic rotation and foot progression; not in hip rotation, knee varus or ankle inversion; stable across speed. **Which is real is open** (H6). |
+| Q7 | Do the error distributions differ in shape? | stride | S2, S3 | **Answered: yes.** MB is heavy-tailed (11 vs 0; 37 vs 1 gross-error strides). Whether this comes from the marker set or the model is open (CGM reprocessing). |
+| Q8 | How much of the sagittal bias is timing? | within | S2, S3 | **Largely answered:** about 90% of the knee bias shape, and it grows with speed. Open: constant time delay vs phase, and which event source is right (H8). |
+| Q9 | Does agreement depend on variance structure? | all | S2 (R6) | **Answered for absolute agreement.** Equivalence of within-person *change* is not yet tested but is possible with S3 now (H9). |
+| Q10 | Does ML's reliance on the template rise as image evidence weakens, or depend on task? | all | — | **Open.** Camera-subset reprocessing, the Study 1 clothing data, new tasks (H7, H10). |
+| Q11 | Absolute scale against the truth | all | — | **Open.** Every gain is relative to MB. Needs a third instrument. |
+
+*Speed caveat: trial speeds come from the Visual3D export with ML trial names; the gain analysis should be repeated with MB-derived speed.*
+
 ---
 
 ## 4. Proposed study: aims and hypotheses
 
-**Aim.** Characterise and compare the multilevel, temporal and inter-joint variance structure of simultaneous ML and MB lower-limb kinematics. Attribute each component to true movement or to system-specific error. Show how these components determine between-system agreement across tasks and conditions.
+**Aim.** Characterise the variance of simultaneous ML and MB lower-limb kinematics **at each level separately**:
+* between-person (static);
+* within-person systematic change (gain);
+* stride-to-stride;
+* timing.
 
-| | Hypothesis (falsifiable) | Primary test |
-|---|---|---|
-| **H1 Non-proportionality** | ML variance is not a scalar multiple of MB variance. The ML:MB ratio differs between levels (between-subject, between-session, stride) and across the cycle. | Bivariate multilevel model; contrast of log SD ratios between levels; functional ratio test (permutation, interval-wise). |
-| **H2a Shrinkage vs H2b inflation** | (a) ML compresses true between-subject differences toward a template, or (b) MB between-subject variance is inflated by marker placement and ML is closer to the truth. | MB re-application variance removes placement error. Response to an **imposed, known change** (foot-progression feedback, wedges, brace; §5): slope ML vs MB vs third instrument. H2a predicts ML response slope < 1. |
-| **H3 Timing** | A material share of sagittal ML−MB bias and stride-level disagreement comes from event timing, and it grows with joint angular velocity (speed, task). | Reprocess with force-plate events common to both systems, then compare bias and stride-level r; timing share regressed on speed and dθ/dt. |
-| **H4 Error modes** | MB error is heavy-tailed and phase-specific (swing ankle, axis crosstalk). ML error is near-Gaussian and smoother but model-coupled (ankle inversion/rotation). | Kurtosis and gross-error rates; fPCA subspace similarity; coupling matrices; matched-filter reprocessing. |
-| **H5 Consequence** | Agreement or equivalence outcomes are predicted by the variance-structure parameters (bias, timing, SD mismatch, r) across variables and tasks. | Hierarchical model of % equivalence (or RMSE) on these predictors across variables × tasks; out-of-task prediction. |
-| **H6 Task dependence** | The ML:MB structure changes with the task's range of motion, velocity and plane. Shrinkage should be greatest for postures far from the template (deep squat, cutting); timing error greatest at high velocity (running). | Task × system interaction on each component. |
+Then attribute each component to true movement or to system-specific error, and show how these components determine agreement. The preliminary data narrow the open problem to two questions:
+* **Between-person:** is ML's compression template blindness or MB placement inflation (Q4)?
+* **Out of plane, within-person:** is ML insensitive, or does MB artefact grow with the movement (Q5)?
+
+Each hypothesis is stated so the two mechanisms (random variation vs template shrinkage, §2) make opposite predictions. Each is checked in the simulator before the data are analysed, to confirm the test separates them at the planned sample size.
+
+### 4.1 Between-person (static) level
+
+| | Hypothesis | Random variation / MB placement predicts | Template shrinkage / blindness predicts | Test and data | Status |
+|---|---|---|---|---|---|
+| **H1 Non-proportionality** | The ML:MB ratio differs between levels and across the cycle | — | — | Bivariate multilevel model; log-ratio contrasts; functional ratio test | **Supported** (S2, S3); confirmatory in new data |
+| **H2 Offset repeatability** | The person's ML−MB offset is fixed by the ML template, not by marker placement | Offset changes when markers are reapplied (placement); ML person means stable | Offset survives re-application and reassessors; predictable from the person's deviation from the template | ICC of person offsets across speeds (**done: 0.88–0.98**), days and marker re-applications by ≥2 assessors | Partly tested; re-application needed |
+| **H3 Link to anatomy** | ML person means are blind to measured bony alignment | ML and MB correlate similarly with anatomy | ML correlates much less than MB with anatomy | Femoral anteversion (Craig's test) vs hip rotation; tibial torsion (thigh–foot angle) vs foot progression; pelvic incidence/lordosis vs pelvic tilt | Open; cheap addition |
+
+### 4.2 Within-person systematic change (gain)
+
+| | Hypothesis | Random variation predicts | Template shrinkage predicts | Test and data | Status |
+|---|---|---|---|---|---|
+| **H4 Gain by plane** | ML gain for real within-person change is 1 in the sagittal plane and < 1 out of plane | λ_w = 1 everywhere | λ_w < 1 (proportional shrinkage) | Within-person speed slopes (**done**: sagittal ≈ 1; pelvis ≈ 0.5; HipRot/KneeVar/AnkInv ≈ 0) | Sagittal supported; out-of-plane cause open |
+| **H5 Graded imposed deviations** | Out of plane, ML's response to a known change is attenuated, saturates at extremes, or both | Linear response, slope 1, matching an external criterion | Slope < 1 and falls at large deviations | Graded toe-in/toe-out (0, ±5, ±10, ±20°), verified with footprints/pressure mat; lateral/medial wedges; step width. Compare each system with the external criterion | Open; key new collection |
+
+### 4.3 Stride level
+
+| | Hypothesis | Random variation predicts | Template shrinkage predicts | Test and data | Status |
+|---|---|---|---|---|---|
+| **H6 Error modes and shared variability** | MB stride error is heavy-tailed and phase-specific (swing ankle, axis crosstalk). ML error is smooth and model-coupled. Out-of-plane stride variance is mostly system-specific | Rough, unshared variance in minor fPCA modes | Leading person-level modes scaled down; structure otherwise kept | Kurtosis, gross-error rates, shared/specific split, fPCA spectra and subspace similarity, coupling; matched-filter and CGM1.1/2.4 reprocessing; third instrument | Description supported (S2, S3); attribution to truth open |
+| **H7 Image evidence** | As image evidence weakens, ML relies more on the template | Variance rises | Between-person variance and λ fall | Reprocess the same video with 8 → 6 → 4 cameras; loose vs tight clothing (Study 1 data) | Open; no new collection |
+
+### 4.4 Timing, consequences and task
+
+| | Hypothesis | Test and data | Status |
+|---|---|---|---|
+| **H8 Timing** | A material share of sagittal ML−MB bias and stride disagreement is event timing, and it grows with angular velocity | Shift vs speed (**done**: −0.80 %GC per m/s); stride durations to express it in ms; reprocess with force-plate events common to both systems | Supported; mechanism open |
+| **H9 Consequence by level** | Absolute agreement fails mainly because of the static offset. Agreement on **within-person change** is much better in the sagittal plane | Equivalence/LoA of change scores (e.g. VF − VS) vs absolute values; variance-structure predictors of % equivalence across variables and tasks | Absolute part done (R6); change-score test possible now with S3 |
+| **H10 Task dependence** | Template effects grow for postures far from the walking template (squat, cutting); timing effects grow with velocity (running) | Task × system interaction on each component | Open; new tasks |
 
 ---
 
-## 5. Data needed beyond Study 2
+## 5. Data needed beyond Studies 2 and 3
 
-The existing data can answer R0–R6 but **cannot** separate truth from error at the between-subject level, cannot identify each system's error without assuming one is truth, and cannot test task dependence. Listed by priority:
+The existing data (Studies 2 and 3) answer Q1–Q3 and Q6–Q9 (§3.10). They **cannot**:
+* separate MB placement from the ML template at the between-subject level (Q4);
+* identify whether out-of-plane change and variability are real (Q5, Q6);
+* give the absolute scale of either system (Q11);
+* test task dependence (Q10).
+
+Listed by priority:
 
 1. **Reprocess existing Study 2 data (no new collection):**
-   * (a) **Force-plate gait events** common to both systems, if force plates were recorded. Please confirm. This removes the event-detection component (H3).
+   * (a) **Force-plate gait events** common to both systems, if force plates were recorded. Please confirm. This removes the event-detection component (H8).
    * (b) **Matched filtering:** ML GCVSPL and MB Butterworth at the same cut-off (e.g. both 6 Hz, and both 12 Hz). This tests whether ML smoothness comes from filtering or from the model.
    * (c) **Alternative MB models:** CGM1.1 vs CGM2.4 from the same markers, and the foot model with and without the virtual heel. This tests whether the swing ankle artefact and the crosstalk depend on the model.
    * (d) Static-trial angles from both systems (subject-level offsets).
-2. **Repeated sessions with both systems recorded simultaneously.** At least 2 days, plus **within-day marker removal and re-application by ≥2 assessors.** This separates MB placement variance from true between-subject variance, gives MB and ML SEM/MDC on the same participants, and resolves H2a vs H2b. At the moment the equivalence bounds use only the ML MDC from a different study.
+   * (e) **Study 3 additions:** stride durations (timing shift in ms, H8), walking speed computed from MB (repeat the gain analysis), change-score equivalence (H9).
+   * (f) **Camera-subset reprocessing** of the Study 2/3 video (H7), plus the **Study 1 clothing conditions**.
+2. **Repeated sessions with both systems recorded simultaneously.** At least 2 days, plus **within-day marker removal and re-application by ≥2 assessors.** This separates MB placement variance from true between-subject variance, gives MB and ML SEM/MDC on the same participants, and tests H2 (placement vs template). At the moment the equivalence bounds use only the ML MDC from a different study.
 3. **A third, physically independent instrument** recording simultaneously, preferably IMU-based kinematics (e.g. Xsens). Its errors are unlikely to correlate with either camera system. With three instruments, a **Grubbs/triplet estimator** (equivalently a one-factor measurement model) identifies each system's error variance and scale **without assuming that either is the truth**. A second markerless pipeline (e.g. OpenCap, Pose2Sim) is useful but its errors may correlate with Theia's.
 4. **Imposed, known within-person changes** as a validity criterion for the shared signal:
    * prescribed toe-in/toe-out (foot progression, hip rotation) via visual feedback;
    * lateral/medial wedges (ankle inversion);
    * a knee brace limiting flexion (sagittal range of motion);
-   * at least 3 walking speeds (velocity → timing error).
+   * at least 3 walking speeds (velocity → timing error). **Already available:** Study 3 has 5 speeds, which established the sagittal gain (≈ 1) and the stable offsets. A repeat is needed only in a new cohort.
 
-   The response to each change, per system, is the direct test of shrinkage (H2) and of sensitivity to change (responsiveness = Δ/SEM).
+   The response to each **out-of-plane** change, per system and against an external criterion (footprints, pressure mat, wedge angle), is the direct test of H4/H5. This is now the most informative new manipulation, because speed changes sagittal kinematics but does not give a known out-of-plane change.
 5. **Tasks that span the variance-generating mechanisms:**
    * overground walking at 3 speeds;
    * running (high velocity, high soft-tissue artefact);
@@ -238,6 +357,7 @@ The existing data can answer R0–R6 but **cannot** separate truth from error at
    Y_s,i,d,a,c,k(t) = μ_s,c(t) + u_s,i + v_s,id + p_s,ia (MB only) + e_s,idack, with an unstructured cross-system covariance at **each** level.
    * The levels are participant, day, marker application and stride; c is the task or condition.
    * Fit with Bayesian multivariate mixed models (brms/Stan or MCMCglmm) or REML (sommer/ASReml). With the third instrument, use a latent-variable (one-factor) specification for the true angle with system-specific loadings λ_s and error variances.
+   * For conditions such as speed, wedges or imposed foot angle, add **random person slopes per system** with an ML–MB covariance. One fit then gives the static offset (intercepts), the gain (fixed slopes λ_w), agreement on individual responses (slope correlation) and stride agreement (residual correlation). This replaces the separate T1–T4 analyses of §3.9.
 3. **Primary estimands per variable, level and task, as curves and as cycle summaries:**
    * SD ratios ML:MB;
    * shared vs system-specific variance;
@@ -247,16 +367,19 @@ The existing data can answer R0–R6 but **cannot** separate truth from error at
    * coupling matrices;
    * fPCA participation ratio, subspace similarity and roughness;
    * kurtosis and gross-error rates;
-   * timing share.
+   * timing share;
+   * the within-person gain λ_w and the between-person ratio, reported side by side.
 4. **Inference:**
    * participant-cluster bootstrap or posterior intervals;
    * curve-level control via SPM/RFT or interval-wise testing (Pini & Vantini);
    * Holm correction across the 12 variables for primary contrasts;
    * equivalence (TOST) for the scale hypothesis itself: the stride-level ML:MB ratio is "equivalent to 1" if its 90% CI lies within [0.8, 1.25].
-5. **Consequence model (H5):** decompose each variable's Var(ML − MB) and MSD into bias, timing, scale and decorrelation, then predict agreement and equivalence across variables and tasks. Report a standard **"variance-structure profile"** for each variable as a proposed reporting guideline for ML validation studies.
+5. **Consequence model (H9):** report agreement **by level**: absolute values, within-person change (change scores), and stride variability. Decompose each variable's Var(ML − MB) and MSD into bias, timing, scale and decorrelation, then predict agreement and equivalence across variables and tasks. Report a standard **"variance-structure profile"** for each variable as a proposed reporting guideline for ML validation studies.
 6. **Sensitivity analyses:** with and without gross errors; system-specific vs common events; matched filters; CGM1.1 vs CGM2.4; leave-one-participant-out influence.
 
-**Sample size (to be finalised by simulation from the preliminary components).** With n = 23, between-subject SD ratios have CIs spanning roughly ×/÷1.3–1.7 (e.g. pelvic tilt 0.21–0.54). For a between-system correlation of 0.5, the 95% CI half-width is about ±0.31 at n = 24, ±0.24 at n = 40 and ±0.19 at n = 60 (Fisher z). **n ≈ 40–50**, with ≥2 sessions × 2 applications × ≥10 strides per task, is a reasonable working target. A simulation script that draws from the multilevel model, using the variance components in `results/primary_clean/variance_components_summary.csv`, should confirm power for H1 (level contrast) and H2 (loading < 1) before ethics submission.
+**Sample size (to be finalised by simulation from the preliminary components).** With n = 23, between-subject SD ratios have CIs spanning roughly ×/÷1.3–1.7 (e.g. pelvic tilt 0.21–0.54). For a between-system correlation of 0.5, the 95% CI half-width is about ±0.31 at n = 24, ±0.24 at n = 40 and ±0.19 at n = 60 (Fisher z). **n ≈ 40–50**, with ≥2 sessions × 2 applications × ≥10 strides per task, is a reasonable working target. A simulation script that draws from the multilevel model, using the variance components in `results/primary_clean/variance_components_summary.csv`, should confirm power for H1 (level contrast), H2/H3 (offset source) and H4/H5 (gain < 1) before ethics submission. The levels need different sample sizes:
+* **Between-person** questions need more participants. With n = 24 the CIs are wide; for example, the hip-flexion-at-IC SD ratio is 0.45 [0.30, 0.64].
+* **Gain** questions need more conditions and strides per person. Study 3's sagittal gains are already precise (±0.05–0.1) with 24 participants.
 
 ---
 
@@ -267,7 +390,8 @@ The existing data can answer R0–R6 but **cannot** separate truth from error at
   * the gross-error check (§3.1);
   * in the Discussion, the distinction between between-subject compression and stride smoothing (§3.2);
   * the event-timing explanation for the swing-phase sagittal non-equivalence (§3.6).
-* **Chapter 6 (new):** the structure of variance in ML and MB kinematics. Part A uses the preliminary analyses here (existing data plus reprocessing). Part B is the multi-session, multi-task, three-instrument study.
+* **Chapter 6 (new):** the structure of variance in ML and MB kinematics. Part A uses the preliminary analyses here: Study 2 (R0–R6), Study 3 speeds (R7), and reprocessing. Part B is the re-application, anatomy, out-of-plane-manipulation and three-instrument study (H2–H5).
+* Study 3's other analyses (speed effects within each system) can cite §3.9 for the ML–MB gain result.
 * **Chapter 7:** general discussion. It would cover when "smaller variance" means "better", a reporting framework for ML validation, and implications for clinical and variability research.
 
 ---
