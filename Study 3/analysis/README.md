@@ -135,3 +135,39 @@ How the overview splits the UOB vs observed differences:
 * **They scale with speed**, and UOB falls inside the speed family: knee flexion in loading response, hip flexion around initial contact and at hip extension, and the timing of ankle push-off.
 * **UOB sits outside every speed block**, so the difference isn't speed: knee rotation (about 3–4°), ankle dorsiflexion in late swing, and pelvis tilt (about 2°).
   For MLMB only, this also covers pelvis obliquity and hip adduction in swing, and ankle inversion. These point to processing, model or marker-wearing effects rather than walking speed.
+
+## Speed-matched curve correction (`06_speed_matched_correction.py --vs MLMB|ML [--degree 2]`)
+
+For each participant, variable and gait-cycle point, the angle is regressed on walking speed across that participant's own six observed speed blocks.
+The fit is linear, with a quadratic option, using block mean curves against block mean step speed.
+It is evaluated at the participant's own UOB speed, which gives the observed curve "as if walked at the unobserved speed".
+UOB vs speed-matched is then tested with the spm1d paired t-test (α = 0.05/12). The figures show UOB vs NP (black) above UOB vs speed-matched (purple).
+
+**Checks.**
+* UOB speed lies within the participant's own block speed range for all but 2 participants (MLMB: P022, P024; ML: P022, P026). For those 2 the fit extrapolates slightly.
+* Leave-NP-out validation: the NP curve is predicted from the other five blocks and compared with the measured NP curve. The median RMSE is 0.3–1.4° across variables, so the speed model predicts a held-out speed well.
+* Linear and quadratic fits give almost the same results (see the `_quad` outputs).
+* The speed model's own uncertainty isn't carried into the SPM test.
+
+% of the cycle significant, right side (vs NP → vs speed-matched):
+
+| Variable | UOB vs MLMB | UOB vs ML |
+|---|---|---|
+| Pelvis tilt | 10 → 8 | 50 → 43 |
+| Pelvis obliquity | 80 → 78 | 30 → 31 |
+| Pelvis rotation | 0 → 12 | 0 → 0 |
+| Hip flexion | 43 → 24 | 58 → 40 |
+| Hip adduction | 38 → 40 | 0 → 0 |
+| Hip rotation | 50 → 55 | 38 → 41 |
+| Knee flexion | 40 → 18 | 7 → 0 |
+| Knee varus | 11 → 11 | 20 → 13 |
+| Knee rotation | 88 → 86 | 100 → 98 |
+| Ankle dorsiflexion | 52 → 41 | 46 → 49 |
+| Ankle inversion | 100 → 100 | 98 → 81 |
+| Foot progression | 0 → 0 | 0 → 0 |
+
+Speed matching explains part of the hip and knee flexion differences. The group-mean RMSD vs UOB falls 2.8 → 2.1° (hip) and 2.8 → 1.8° (knee) for MLMB, and 2.5 → 1.7° and 1.2 → 0.5° for ML.
+The ML knee flexion difference disappears entirely.
+Hip flexion differences remain in loading and terminal swing, and the ankle dorsiflexion, knee rotation, ankle inversion, pelvis tilt/obliquity and MLMB hip adduction differences are barely changed. Walking speed doesn't explain these.
+The correction is small because UOB is only 0.09 (ML) to 0.14 m/s (MLMB) slower than NP.
+Compared with the between-participant ANCOVA (`04_…`), it removes a similar amount for hip and knee flexion. It does so from a well-estimated, within-participant speed slope, and without the loss of power from extrapolating to Δv = 0.
